@@ -287,7 +287,8 @@ try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { }; 
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => { }); } catch (e) { }
 /* ---------- automatisch bijwerken: nooit tijdens een sessie of terwijl ze iets invult ---------- */
 let nieuweVersie = false;
-const rustig = () => !S && !!$('.home') && !$('.over');
+const leegWelkom = () => { const n = $('#n'); return !!$('#imp') && !!n && !n.value && document.activeElement !== n; };
+const rustig = () => !S && (!!$('.home') || leegWelkom()) && !$('.over') && !$('#impf');
 function ververs() { if (nieuweVersie && rustig()) location.reload(); }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   let had = !!navigator.serviceWorker.controller, reg;
