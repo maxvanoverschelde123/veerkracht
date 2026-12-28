@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="nl-BE"><head><meta charset="utf-8"><title>Veerkracht</title>
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Veerkracht"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#F1F4EC">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icoon-180.png"><link rel="icon" href="icoon-192.png">
+<style>:root{--ink:#2B1B33;--soft:#5C4A66;--bg:#F1F4EC;--card:#fff;--pri:#0F5F5B;--pri2:#0A4744;--stage:#FFE3C2;--geel:#F6B23C;--geel2:#FFE9BE;--rood:#B3261E;--lijn:#D5DCCD;
+ --f1:clamp(38px,7.2vmin,72px);--f2:clamp(28px,4.7vmin,48px);--f3:clamp(22px,3.3vmin,34px);--f4:clamp(18px,2.4vmin,25px);--g:clamp(12px,2.2vmin,24px);--r:clamp(18px,3vmin,30px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:var(--f3);line-height:1.32}
+#app{height:100%;padding:max(var(--g),env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) max(var(--g),env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left))}
+h1{font-size:var(--f1);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}h2{font-size:var(--f2);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+p.s,.s{font-size:var(--f4);color:var(--soft)}
+button,.knop{font:inherit;font-weight:700;color:var(--ink);border:3px solid var(--ink);background:var(--card);border-radius:var(--r);min-height:clamp(60px,9vmin,88px);padding:.35em .9em;cursor:pointer;touch-action:manipulation;text-align:center;line-height:1.15}
+button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:5px solid var(--geel);outline-offset:3px}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}.pri:active{background:var(--pri2)}
+.geel{background:var(--geel);border-color:var(--geel)}.pijn{border-color:var(--rood);color:var(--rood)}
+.groot{font-size:var(--f2);min-height:clamp(92px,15vmin,150px);width:100%}
+.pag{height:100%;display:flex;flex-direction:column;gap:var(--g)}
+.scroll{overflow:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;padding:4px}
+.kop{display:flex;align-items:center;gap:var(--g);justify-content:space-between}
+.kaart{background:var(--card);border-radius:var(--r);padding:calc(var(--g)*1.2)}
+.rij{display:flex;gap:var(--g);flex-wrap:wrap}.rij>button{flex:1}
+.midden{height:100%;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--g)*1.2);max-width:980px;margin:auto;overflow:auto}
+.home{flex:1;min-height:0;display:grid;gap:var(--g);grid-template-columns:1.15fr 1fr}
+.home>.kaart{display:flex;flex-direction:column;gap:var(--g);min-height:0}
+.van{background:var(--stage)!important}.van .fig{flex:1;min-height:0}.fig{position:relative;overflow:hidden}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.foto{flex:1;min-height:110px;border-radius:calc(var(--r)*.7);background:#BFD9D3 center/cover;overflow:hidden}.foto svg{width:100%;height:100%;display:block}
+.balk{height:clamp(24px,4vmin,40px);background:#E3E8DC;border-radius:99px;overflow:hidden}.balk i{display:block;height:100%;background:var(--geel);border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1);min-width:0}
+.tussen{display:flex;justify-content:space-between;gap:var(--g);align-items:baseline;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}.nav button{border-color:var(--lijn);font-size:var(--f4)}
+label{display:block;font-weight:700}input[type=text],input[type=number]{font:inherit;width:100%;border:3px solid var(--ink);border-radius:calc(var(--r)*.7);padding:.5em .7em;margin-top:.3em;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.vraag{display:grid;grid-template-columns:1fr auto auto;gap:var(--g);align-items:center;padding:.5em 0;border-bottom:2px solid var(--lijn)}.vraag button{min-width:3.6em}
+.aan{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+/* sessie */
+.ses{height:100%;display:grid;gap:var(--g);grid-template:auto minmax(0,1fr)/minmax(0,1.2fr) minmax(0,1fr)}
+.top{grid-column:1/-1;display:flex;gap:var(--g);align-items:center}.stip{flex:1;display:flex;gap:5px}.stip i{flex:1;height:12px;border-radius:9px;background:#D3DACB}.stip i.k{background:var(--pri)}.stip i.n{background:var(--geel)}
+.top button{min-height:56px;font-size:var(--f4);padding:.2em 1em}
+.pod{background:var(--stage);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}.pod .fig{flex:1;min-height:0}
+.cue{background:var(--ink);color:#fff;font-size:var(--f1);font-weight:800;text-align:center;padding:.22em .4em;line-height:1.1;min-height:1.55em}
+.merk{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 0}.merk:empty{padding:0}.voet{background:#fff;padding:.45em .6em;display:flex;flex-direction:column;gap:.15em}.merk span{background:var(--ink);color:#fff;font-weight:700;border-radius:99px;padding:.2em .8em;font-size:var(--f3)}.merk .g{background:var(--geel);color:var(--ink)}
+.kant{display:flex;flex-direction:column;gap:var(--g);min-height:0}
+.kant .info{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--g)*.7)}
+.tijd{font-size:clamp(110px,24vmin,230px);font-weight:800;line-height:.95;letter-spacing:-.04em;text-align:center}
+.tel{font-size:var(--f2);font-weight:700;text-align:center}
+.klok{display:flex;align-items:center;justify-content:space-between;background:var(--geel2);border-radius:var(--r);padding:.15em .7em;font-weight:700}.klok b{font-size:var(--f1)}
+ol.st{list-style:none;padding:0;display:flex;flex-direction:column;gap:.35em}ol.st li{display:flex;gap:.55em;align-items:center;padding:.22em .5em;border-radius:calc(var(--r)*.6);background:#fff;border:3px solid transparent;font-weight:600;line-height:1.16}
+ol.st b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:#E3E8DC;display:grid;place-items:center}ol.st li.nu{border-color:var(--pri);background:#DDF0EC}ol.st li.nu b{background:var(--pri);color:#fff}
+.fout{font-size:var(--f4);border-left:6px solid var(--rood);padding:.1em 0 .1em .7em}
+.ses:not(.werk) .kant button{min-height:62px}.twee{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.twee button{font-size:var(--f4)}
+.over{position:fixed;inset:0;background:rgba(43,27,51,.72);display:grid;place-items:center;padding:var(--g);z-index:20}.over>div{background:var(--bg);border-radius:var(--r);padding:calc(var(--g)*1.6);width:min(820px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:var(--g)}
+/* kalender */
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,1vmin,12px);text-align:center;flex:1;min-height:0;grid-auto-rows:1fr;grid-template-rows:auto}.kal div{border-radius:16px;display:grid;place-items:center;background:#fff;font-weight:700;min-height:44px}.kal .d{background:none;color:var(--soft);font-size:var(--f4);min-height:0}.kal .leeg{background:none}.kal .ok{background:var(--pri);color:#fff}.kal .plan{background:var(--geel2);box-shadow:inset 0 0 0 4px var(--geel)}.kal .nu{text-decoration:underline;text-underline-offset:5px}
+.lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,44vw),1fr));gap:var(--g)}.lijst button{padding:0;overflow:hidden;border-color:var(--lijn);display:flex;flex-direction:column}.lijst .fig{height:clamp(150px,24vmin,230px);width:100%;background:var(--stage)}.lijst span{padding:.5em;font-size:var(--f4)}
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--g);flex:1;min-height:0}.mat .kaart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;font-weight:700;text-align:center;font-size:var(--f2)}.mat svg{width:min(100%,260px);height:clamp(110px,22vmin,220px)}
+/* feest */
+.feest{position:relative;height:100%;display:grid;place-items:center;overflow:hidden}.feest .kaart{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;gap:var(--g);text-align:center;z-index:1}.feest .foto{flex:none;height:34vh}
+.munt{position:absolute;z-index:3;width:clamp(70px,12vmin,110px);aspect-ratio:1;border-radius:50%;background:var(--geel);border:6px solid #C57F17;display:grid;place-items:center;font-weight:800;font-size:var(--f3);left:50%;top:0;opacity:0;animation:val .95s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes val{0%{opacity:0;transform:translate(calc(-50% + var(--x)),-120px) rotate(-60deg)}15%{opacity:1}90%{opacity:1;transform:translate(-50%,var(--y)) rotate(200deg)}100%{opacity:0;transform:translate(-50%,var(--y)) scale(.3)}}
+.conf{position:absolute;width:14px;height:22px;top:-30px;border-radius:3px;animation:conf 3.4s linear infinite}@keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
+.tik{animation:tik .3s}@keyframes tik{50%{transform:scale(1.12)}}
+.doelrij{display:flex;gap:var(--g);align-items:center;background:#fff;border-radius:var(--r);padding:var(--g)}.doelrij .foto{flex:none;width:130px;height:90px;min-height:0}
+@media(orientation:portrait){.home{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}.ses{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.kant .info{overflow:visible}.tijd{font-size:clamp(100px,19vmin,190px)}.werk .kl{display:grid;grid-template-columns:1fr 1fr;align-items:center}}
+@media(max-width:700px){.vraag{grid-template-columns:1fr 1fr}.vraag span{grid-column:1/-1}.kop h1{font-size:32px}.nav button{padding:.2em;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+</style></head><body><script>window.VERSIE="28-12-2026 c1f4";/*bouw-c1f400f6*/</script><main id="app"></main>
+<script>/* stille video om het scherm aan te houden op oudere iPads: NoSleep.js, Rich Tibbett, MIT-licentie */window.STILVIDEO="data:video/mp4;base64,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";</script>
+<script>/* Getekende figuur: vaste ledemaatlengtes, houdingen via hand-/voetdoelen (IK) of hoeken. y = omhoog, vloer = 0 */
+const FIG = (() => {
+  const TORSO = 95, UA = 52, FA = 48, TH = 78, SH = 76, R = Math.PI / 180;
+  const C = { skin: '#E9A983', skinF: '#CF8D68', top: '#0F6B66', topF: '#0A504D', leg: '#46305A', legF: '#33213F',
+    shoe: '#F2A32B', shoeF: '#C57F17', hair: '#6B3F2A', wood: '#A9713F', woodD: '#80522B', band: '#E0245E', metal: '#2B1B33', roll: '#3B78C4' };
+  const dir = a => [Math.cos(a * R), Math.sin(a * R)];
+  const add = (p, d, l) => [p[0] + d[0] * l, p[1] + d[1] * l];
+  function ik(a, t, l1, l2, s) {
+    let dx = t[0] - a[0], dy = t[1] - a[1], d = Math.hypot(dx, dy) || 1;
+    const m = (l1 + l2) * 0.998; const ux = dx / d, uy = dy / d;
+    d = Math.max(Math.abs(l1 - l2) + 1, Math.min(m, d));
+    const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)) * s;
+    return [[a[0] + ux * x - uy * h, a[1] + uy * x + ux * h], [a[0] + ux * d, a[1] + uy * d]];
+  }
+  function limb(root, L, l1, l2) {
+    if (L.t) return ik(root, L.t, l1, l2, L.s);
+    const k = L.k == null ? 1 : L.k, k2 = L.k2 == null ? k : L.k2;
+    const j = add(root, dir(L.a[0]), l1 * k); return [j, add(j, dir(L.a[1]), l2 * k2)];
+  }
+  function lerp(a, b, u) {
+    if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * u;
+    if (Array.isArray(a)) return a.map((v, i) => lerp(v, b[i], u));
+    if (a && typeof a === 'object') { const o = {}; for (const k in a) o[k] = b && k in b ? lerp(a[k], b[k], u) : a[k]; return o; }
+    return u < .5 ? a : b;
+  }
+  const DEF = { t: 90, c: 0, hd: null, fN: 0, fF: 0, su: 0, fk: 0,
+    aN: { a: [-95, -80] }, aF: { a: [-95, -80] }, lN: { t: [300, 8], s: 1 }, lF: { t: [300, 8], s: 1 }, h: [300, 160] };
+  const full = p => { const q = Object.assign({}, DEF, p); if (q.hd == null) q.hd = q.t; return q; };
+  const ease = u => u * u * (3 - 2 * u);
+
+  function solve(p, front) {
+    const u = dir(p.t), side = [-u[1], u[0]], sh = add(p.h, u, TORSO), J = { h: p.h, sh, u, side };
+    const off = front ? 27 : 0, ho = front ? 12 : 0;
+    const shN = add(add(sh, side, off), u, front ? p.su - 6 : 0), shF = add(add(sh, side, -off), u, front ? p.su - 6 : 0);
+    const hN = add(p.h, side, ho), hF = add(p.h, side, -ho);
+    [J.elN, J.haN] = limb(shN, p.aN, UA, FA); [J.elF, J.haF] = limb(shF, p.aF, UA, FA);
+    [J.knN, J.anN] = limb(hN, p.lN, TH, SH); [J.knF, J.anF] = limb(hF, p.lF, TH, SH);
+    Object.assign(J, { shN, shF, hN, hF });
+    J.hd = add(sh, dir(p.hd), front ? 36 : 35); return J;
+  }
+  const cyc = fr => fr.reduce((s, f) => s + f.d + f.hold, 0);
+  /* houding op tijd t (s) binnen de lus; geeft ook de actieve stap */
+  function at(fr, t) {
+    const T = cyc(fr); t = ((t % T) + T) % T;
+    for (let i = 0; i < fr.length; i++) {
+      const f = fr[i], L = f.d + f.hold;
+      if (t < L || i === fr.length - 1) {
+        const a = full(fr[(i + fr.length - 1) % fr.length].p), b = full(f.p);
+        return { p: t < f.d ? lerp(a, b, ease(t / f.d)) : b, i };
+      } t -= L;
+    }
+  }
+  const f1 = n => n.toFixed(1), P = q => f1(q[0]) + ',' + f1(-q[1]);
+  const ln = (pts, w, c, o) => `<polyline points="${pts.map(P).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o || ''}/>`;
+  const circ = (q, r, c, o) => `<circle cx="${f1(q[0])}" cy="${f1(-q[1])}" r="${r}" fill="${c}" ${o || ''}/>`;
+  const rect = (x, y, w, h, c, r) => `<rect x="${f1(x)}" y="${f1(-y - h)}" width="${f1(w)}" height="${f1(h)}" rx="${r || 0}" fill="${c}"/>`;
+
+  function prop(q) {
+    if (q.k === 'stoel') { // d=-1: leuning links
+      const x = q.x, w = 76, bx = q.d < 0 ? x : x + w;
+      return ln([[x + 5, 62], [x + 3, 3]], 8, C.woodD) + ln([[x + w - 5, 62], [x + w - 3, 3]], 8, C.woodD) +
+        ln([[bx + (q.d < 0 ? 4 : -4), 62], [bx + (q.d < 0 ? -3 : 3), 168]], 9, C.wood) + rect(bx - 8 + (q.d < 0 ? -2 : 2), 118, 14, 54, C.wood, 6) + rect(x - 2, 60, w + 4, 12, C.wood, 5);
+    }
+    if (q.k === 'mat') return rect(q.x, -9, q.w, 9, '#7FA08A', 4);
+    if (q.k === 'matboven') return rect(q.x, q.y, q.w, q.h, '#A9C2AF', 14);
+    if (q.k === 'muur') return rect(q.x, 0, 22, 330, '#B9A28F', 2);
+    if (q.k === 'achtermuur') return rect(q.x, 0, q.w, 318, '#F1CFA5', 4) + rect(q.x, 0, q.w, 12, '#D9B084', 0);
+    if (q.k === 'roller') return circ([q.x, q.r], q.r, C.roll) + circ([q.x, q.r], q.r * .45, '#8FB7E8');
+    if (q.k === 'voeten') { // detail: voeten van bovenaf
+      const zool = (x, y, c) => `<path d="M${x - 24} ${-y}q0 -11 12 -11q14 0 26 -3q18 -2 18 13q0 14 -18 13q-14 -2 -26 -1q-12 0 -12 -11Z" fill="${c}"/>`;
+      return `<rect x="418" y="-150" width="134" height="112" rx="16" fill="#fff"/>` + (q.n ? zool(458, 92, C.shoeF) + zool(512, 92, C.shoe) : zool(466, 78, C.shoeF) + zool(494, 110, C.shoe));
+    }
+    return '';
+  }
+  const foot = (an, a, c) => { const d = dir(a), n = [d[1], -d[0]]; // zool onder de enkel
+    const s = Math.abs(a) > 90 ? -1 : 1, b = add(an, n, 0);
+    return ln([add(b, d, -3), add(b, d, 22)], 15, c); };
+  const bell = (h, a) => { const d = dir(a), p1 = add(h, d, -15), p2 = add(h, d, 15);
+    return ln([p1, p2], 6, C.metal) + ln([p1, add(h, d, -20)], 19, C.metal) + ln([p2, add(h, d, 20)], 19, C.metal); };
+
+  function head(J, p, v) {
+    const rot = -(p.hd - 90), fl = v.flip ? -1 : 1, x = f1(J.hd[0]), y = f1(-J.hd[1]);
+    let s;
+    if (v.front || p.fk > .5) s = `<circle cx="0" cy="-23" r="10" fill="${C.hair}"/><circle r="23.5" cy="-1" fill="${C.hair}"/><ellipse rx="18" ry="19.5" cy="3" fill="${C.skin}"/><path d="M-19 -3Q-8 -19 3 -15Q15 -13 19 -1Q16 -23 0 -23Q-17 -23 -19 -3Z" fill="${C.hair}"/><circle cx="-7" cy="3" r="2.2" fill="#2B1B33"/><circle cx="7" cy="3" r="2.2" fill="#2B1B33"/><path d="M-6 11Q0 16 6 11" stroke="#2B1B33" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    else s = `<circle cx="-21" cy="-12" r="10.5" fill="${C.hair}"/><circle r="22" fill="${C.skin}"/><path d="M20 -2L26 4L20 6Z" fill="${C.skin}"/><path d="M16 -15Q6 -9 -3 -9Q-1 4 -9 13Q-14 19 -18 15Q-27 2 -21 -12Q-12 -27 4 -24Q14 -22 16 -15Z" fill="${C.hair}"/><circle cx="12" cy="-2" r="2.4" fill="#2B1B33"/><path d="M10 10Q15 13 18 9" stroke="#2B1B33" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-4" cy="3" r="4" fill="${C.skinF}"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${f1(rot)}) scale(${fl} 1)">${s}</g>`;
+  }
+  function torso(J, p, v) {
+    const mid = add(lerp(J.h, J.sh, .5), J.side, p.c * 1.6);
+    const path = (w, c, d) => `<path d="M${P(J.h)} Q${P(mid)} ${P(J.sh)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d || ''}/>`;
+    if (v.front) { const q = (a, w) => add(a, J.side, w), a = add(J.sh, J.u, -4);
+      return `<polygon points="${[q(J.h, 20), q(a, 27), q(a, -27), q(J.h, -20)].map(P).join(' ')}" fill="${C.top}" stroke="${C.top}" stroke-width="16" stroke-linejoin="round"/>` +
+        ln([q(J.h, 13), q(J.h, -13)], 32, C.leg); }
+    return path(38, C.top) + `<path d="M${P(J.h)} L${P(add(J.h, [mid[0] - J.h[0], mid[1] - J.h[1]], .22))}" stroke="${C.leg}" stroke-width="40" stroke-linecap="round"/>`;
+  }
+  const arm = (s, e, h, f) => ln([s, e], f ? 15 : 17, f ? C.skinF : C.skin) + ln([e, h], f ? 13 : 14, f ? C.skinF : C.skin) + circ(h, 9, f ? C.skinF : C.skin) + ln([s, add(s, [e[0] - s[0], e[1] - s[1]], .38)], f ? 19 : 21, f ? C.topF : C.top);
+  const leg = (h, k, a, f, fa, v) => (v.noFoot && !f && v.noFoot !== 2 ? '' : foot(a, fa, f ? C.shoeF : C.shoe)) + ln([h, k], f ? 26 : 28, f ? C.legF : C.leg) + ln([k, a], f ? 19 : 21, f ? C.legF : C.leg);
+
+  /* v = versie {fr, props, front, flip, w:'2'|'1'|'borst', band:'voet'|'knie'} */
+  function draw(v, t, opt = {}) {
+    const { p, i } = at(v.fr, t), J = solve(p, v.front); let s = '';
+    for (const q of v.props || []) s += prop(q);
+    const ft = v.top ? () => '' : null;
+    const legF = leg(J.hF, J.knF, J.anF, !v.front, v.front ? -62 : p.fF, v), legN = leg(J.hN, J.knN, J.anN, false, v.front ? -118 : p.fN, v);
+    const W = opt.w ? v.w : null, wa = v.wa == null ? 0 : v.wa;
+    const armF = arm(J.shF, J.elF, J.haF, !v.front), armN = arm(J.shN, J.elN, J.haN, false);
+    const neck = ln([J.sh, J.hd], 15, C.skinF);
+    if (v.front) s += neck + legF + legN + torso(J, p, v) + head(J, p, v) + armF + armN + (W ? bell(J.haF, 0) + bell(J.haN, 0) : '');
+    else {
+      s += (W === '2' ? bell(J.haF, wa) : '') + armF + legF;
+      if (v.topview) s += legN + neck + torso(J, p, v) + head(J, p, v) + armN;
+      else s += neck + torso(J, p, v) + legN + head(J, p, v) + (W && W !== 'borst' ? bell(J.haN, wa) : '') + (W === 'borst' ? bell(J.haN, 90) : '') + armN;
+    }
+    if (opt.w && v.band === 'voet') s += ln([J.haN, add(J.anN, [.3, 1], 12)], 5, C.band) + circ(J.haN, 7, C.band);
+    if (opt.w && v.band === 'knie') { const a = lerp(J.h, J.knN, .74), d = [J.knN[0] - J.h[0], J.knN[1] - J.h[1]], l = Math.hypot(...d), n = [-d[1] / l, d[0] / l]; s += ln([add(a, n, 14), add(a, n, -14)], 11, C.band); }
+    if (v.tr && !opt.still) for (const [j, a, b] of [].concat(v.tr[0].map ? v.tr : [v.tr])) s += arrow(v, j, a, b);
+    return { svg: s, i };
+  }
+  function arrow(v, j, a, b) {
+    const A = full(v.fr[a].p), B = full(v.fr[b].p), pts = [];
+    for (let k = 0; k <= 10; k++) pts.push(solve(lerp(A, B, k / 10), v.front)[j]);
+    if (v.tro) for (const p of pts) { p[0] += v.tro[0]; p[1] += v.tro[1]; }
+    const e = pts[10], q = pts[8], an = Math.atan2(e[1] - q[1], e[0] - q[0]) / R;
+    const tip = add(e, dir(an), 20);
+    const one = (c, w) => ln([...pts.slice(1), add(e, dir(an), 12)], w, c) + ln([add(tip, dir(an + 145), 19), tip, add(tip, dir(an - 145), 19)], w, c);
+    return `<g opacity=".95">${one('#fff', 11)}${one('#D3480F', 5.5)}</g>`;
+  }
+  function box(v) {
+    if (v.vast) return v.vast;
+    let x0 = 1e9, x1 = -1e9, y0 = -14, y1 = -1e9; const g = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+    for (const f of v.fr) { const J = solve(full(f.p), v.front); for (const k of ['h', 'sh', 'haN', 'haF', 'elN', 'elF', 'knN', 'knF', 'anN', 'anF', 'hd']) g(J[k][0], J[k][1]);
+      g(J.hd[0] - 12, J.hd[1] + 12); g(J.hd[0] + 12, J.hd[1] + 12); }
+    for (const q of v.props || []) { if (q.k === 'stoel') { g(q.x - 6, 172); g(q.x + 82, 0); } if (q.k === 'muur') { g(q.x + 14, 300); } if (q.k === 'voeten') g(530, 0); }
+    const m = 34; x0 -= m; x1 += m; y1 += m - 4;
+    let w = x1 - x0, h = y1 - y0 + 6; const need = h * 1.15; if (w < need) { x0 -= (need - w) / 2; w = need; }
+    if (h < w * .5) h = w * .5;
+    return [x0, -(y0 - 6) - h, w, h];
+  }
+  /* volledige svg-tekst; m = gespiegeld (linkerkant) */
+  function svg(v, t, o = {}) {
+    const b = v._b || (v._b = box(v)), d = draw(v, t, o);
+    const fl = v.topview ? '' : `<rect x="${b[0] - 2000}" y="0" width="5000" height="400" fill="#F0B777"/>`;
+    return { i: d.i, vb: b.map(f1).join(' '), g: `<g ${o.m ? `transform="translate(${f1(2 * b[0] + b[2])} 0) scale(-1 1)"` : ''}>${fl}${d.svg}</g>` };
+  }
+  return { svg, cyc, at };
+})();
+
+/* Houdingen en oefeningen. f(houding, beweegtijd, vasthouden, aanwijzing, stap) */
+const T = (x, y, s) => ({ t: [x, y], s }), A = (u, f, k, k2) => { const o = { a: [u, f] }; if (k != null) o.k = k; if (k2 != null) o.k2 = k2; return o; };
+const f = (p, d, hold, cue, st) => ({ p, d, hold, cue, st });
+const stoel = (x, d) => ({ k: 'stoel', x, d }), mat = (x, w) => ({ k: 'mat', x, w }), muur = x => ({ k: 'muur', x });
+const BEEN = ['Rechterbeen', 'Linkerbeen'], ARM = ['Rechterarm', 'Linkerarm'];
+
+/* --- rechtstaand --- */
+const st = o => Object.assign({ h: [300, 161.6] }, o);
+/* --- op handen en knieën --- */
+const vier = o => Object.assign({ h: [230, 90], t: 8, hd: 14, aN: T(326, 6, -1), aF: T(326, 6, -1), lN: T(156, 12, 1), lF: T(156, 12, 1), fN: 180, fF: 180 }, o);
+/* --- op de rug, hoofd links --- */
+const rug = o => Object.assign({ h: [300, 22], t: 180, hd: 180, aN: T(300, 9, 1), aF: T(300, 9, 1), lN: T(372, 9, 1), lF: T(372, 9, 1) }, o);
+/* --- zittend op stoel (leuning links) --- */
+const zit = o => Object.assign({ h: [260, 88], lN: T(337, 8, 1), lF: T(337, 8, 1) }, o);
+
+const OEF = {
+/* ================= SESSIE A ================= */
+squat: { naam: 'Squat naar stoel', groep: 'Benen', mat: ['stoel'], load: 'gewicht', loadTxt: '1 gewicht tegen je borst', feel: 'bovenbenen en billen', tip: 'Zet de stoel met de leuning tegen de muur.',
+  v: [
+  { naam: 'Rustig opstaan uit de stoel', tr: ['h', 2, 0], props: [stoel(172, -1)], fr: [
+      f(st({ aN: T(322, 160, -1), aF: T(322, 160, -1) }), 2, .8, 'Kom recht', 2),
+      f({ h: [222, 90], t: 62, hd: 80, aN: T(292, 104, -1), aF: T(292, 104, -1) }, 2.6, .2, 'Ga zitten', 0),
+      f({ h: [218, 88], t: 88, aN: T(288, 104, -1), aF: T(288, 104, -1) }, .6, .8, 'Even zitten', 1)],
+    stap: ['Sta voor de stoel en ga traag zitten.', 'Zit even rechtop, voeten plat.', 'Duw met je handen op je benen en kom recht.'], fout: 'Je laat je in de stoel vallen. Ga traag zitten.' },
+  { naam: 'Squat naar stoel', tr: ['h', 0, 1], props: [stoel(172, -1)], w: 'borst', fr: [
+      f(st({ aN: A(-60, -10), aF: A(-60, -10) }), 1.8, .6, 'Kom recht', 2),
+      f({ h: [226, 92], t: 56, hd: 74, aN: A(0, 5), aF: A(0, 5) }, 2.4, .4, 'Zak naar de stoel', 1)],
+    wfr: [ f(st({ aN: A(-72, 72), aF: A(-72, 72) }), 1.8, .6, 'Kom recht', 2),
+      f({ h: [226, 92], t: 58, hd: 74, aN: A(-72, 72), aF: A(-72, 72) }, 2.4, .4, 'Zak naar de stoel', 1)],
+    stap: ['Sta voor de stoel, voeten op heupbreedte.', 'Duw je billen naar achter en raak de stoel even aan.', 'Duw je hielen in de vloer en kom recht.'], fout: 'Je knieën vallen naar binnen. Hou ze boven je tenen.' },
+  { naam: 'Squat net boven de stoel', tr: ['h', 0, 1], props: [stoel(172, -1)], w: 'borst', fr: [
+      f(st({ aN: A(-72, 72), aF: A(-72, 72) }), 1.8, .4, 'Kom recht', 2),
+      f({ h: [230, 104], t: 58, hd: 74, aN: A(-72, 72), aF: A(-72, 72) }, 2.4, 2, 'Zak en hou vast', 1)],
+    stap: ['Sta voor de stoel, voeten op heupbreedte.', 'Zak tot net boven de stoel en wacht 2 tellen.', 'Duw je hielen in de vloer en kom recht.'], fout: 'Je hielen komen los. Hou je gewicht op je hele voet.' }] },
+
+roeien: { naam: 'Roeien met steun', groep: 'Bovenlichaam', mat: ['stoel'], load: 'gewicht', loadTxt: '1 gewicht in je hand', kant: ARM, kantV: [1, 2], feel: 'bovenrug en achterkant van je arm', tip: 'Zet de stoel tegen de muur.',
+  v: [
+  { naam: 'Zittend roeien zonder gewicht', tr: ['elN', 0, 1], props: [stoel(222, -1)], fr: [
+      f(zit({ t: 84, aN: A(-12, 0), aF: A(-12, 0) }), 1.6, .4, 'Armen naar voor', 0),
+      f(zit({ t: 90, aN: A(-150, 0), aF: A(-150, 0) }), 1.6, 1, 'Trek naar achter', 1)],
+    stap: ['Zit rechtop en strek je armen voor je uit.', 'Trek je ellebogen naar achter, langs je lijf.', 'Knijp je schouderbladen samen en laat los.'], fout: 'Je trekt je schouders op. Hou ze laag.' },
+  { naam: 'Roeien met steun op de stoel', tr: ['elN', 0, 1], props: [stoel(352, 1)], w: '1', fr: [
+      f({ h: [250, 146], t: 11, hd: 20, lN: T(212, 8, 1), lF: T(290, 8, 1), aN: T(338, 64, -1), aF: T(374, 80, -1) }, 1.8, .5, 'Laat zakken', 2),
+      f({ h: [250, 146], t: 11, hd: 20, lN: T(212, 8, 1), lF: T(290, 8, 1), aN: T(300, 138, -1), aF: T(374, 80, -1) }, 1.5, .7, 'Trek omhoog', 1)],
+    stap: ['Steun met één hand op de stoel, rug recht.', 'Trek je elleboog omhoog, dicht langs je lijf.', 'Laat je arm traag weer zakken.'], fout: 'Je draait je lijf mee. Alleen je arm beweegt.' },
+  { naam: 'Voorovergebogen roeien, twee armen', tr: ['elN', 0, 1], w: '2', props: [], fr: [
+      f({ h: [255, 146], t: 30, hd: 38, aN: T(340, 94, -1), aF: T(340, 94, -1) }, 1.8, .5, 'Laat zakken', 2),
+      f({ h: [255, 146], t: 30, hd: 38, aN: T(296, 152, -1), aF: T(296, 152, -1) }, 1.5, .8, 'Trek omhoog', 1)],
+    stap: ['Buig licht door je knieën en kantel voorover.', 'Trek beide ellebogen langs je lijf omhoog.', 'Laat je armen traag weer zakken.'], fout: 'Je rug wordt bol. Maak je borst breed.' }] },
+
+birddog: { naam: 'Bird dog', groep: 'Rug en core', mat: [], feel: 'onderrug, billen en buik',
+  v: [
+  { naam: 'Eén been naar achter schuiven', tr: ['anN', 0, 1], props: [mat(110, 300)], fr: [
+      f(vier(), 1.5, .5, 'Terug', 2), f(vier({ lN: T(100, 14, 1), fN: 200 }), 1.8, .8, 'Schuif naar achter', 1),
+      f(vier(), 1.5, .5, 'Terug', 2), f(vier({ lF: T(100, 14, 1), fF: 200 }), 1.8, .8, 'Ander been', 1)],
+    stap: ['Steun op handen en knieën, rug recht.', 'Schuif één been over de mat naar achter.', 'Schuif terug en wissel van been.'], fout: 'Je onderrug zakt door. Trek je navel licht in.' },
+  { naam: 'Arm en been strekken', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
+      f(vier(), 1.5, .4, 'Terug', 2), f(vier({ aN: T(424, 116, -1), lF: T(78, 108, 1), fF: 268 }), 1.8, 1.2, 'Strek en hou', 1),
+      f(vier(), 1.5, .4, 'Terug', 2), f(vier({ aF: T(424, 116, -1), lN: T(78, 108, 1), fN: 268 }), 1.8, 1.2, 'Andere kant', 1)],
+    stap: ['Steun op handen en knieën, rug recht.', 'Strek één arm en het andere been.', 'Kom terug en wissel van kant.'], fout: 'Je heup draait open. Hou je heupen recht naar de vloer.' },
+  { naam: 'Strekken en elleboog naar knie', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
+      f(vier({ aN: T(296, 52, 1), lF: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier({ aN: T(424, 116, 1), lF: T(78, 108, 1), fF: 268 }), 1.8, 1, 'Strek en hou', 1),
+      f(vier({ aN: T(296, 52, 1), lF: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier(), 1, .2, 'Zet neer', 0),
+      f(vier({ aF: T(296, 52, 1), lN: T(206, 44, 1), c: 10 }), 1.6, .4, 'Andere kant', 2), f(vier({ aF: T(424, 116, 1), lN: T(78, 108, 1), fN: 268 }), 1.8, 1, 'Strek en hou', 1),
+      f(vier({ aF: T(296, 52, 1), lN: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier(), 1, .2, 'Zet neer', 0)],
+    stap: ['Steun op handen en knieën, rug recht.', 'Strek één arm en het andere been.', 'Breng elleboog en knie naar elkaar onder je buik.'], fout: 'Je gaat te snel. Beweeg traag en blijf ademen.' }] },
+
+eenbeen: { naam: 'Staan op één been', groep: 'Evenwicht', mat: ['stoel'], hou: 1, kant: BEEN, kantTxt: 'optillen', feel: 'enkel, bil en buik', tip: 'Blijf vlak naast de stoel staan.',
+  v: [
+  { naam: 'Tenen blijven op de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
+      f(st({ aF: T(338, 177, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 177, -1), lN: T(284, 28, 1), fN: -55 }), 1.5, 5, 'Hou vast', 1)],
+    stap: ['Sta naast de stoel, één hand op de leuning.', 'Til je hiel op, je tenen blijven op de grond.', 'Kijk recht vooruit en hou vast.'], fout: 'Je kijkt naar je voeten. Kies een punt recht voor je.' },
+  { naam: 'Eén voet van de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
+      f(st({ aF: T(338, 177, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 177, -1), lN: T(292, 56, 1), fN: -25 }), 1.5, 5, 'Hou vast', 1)],
+    stap: ['Sta naast de stoel, één hand op de leuning.', 'Til één voet van de grond.', 'Kijk recht vooruit en hou vast.'], fout: 'Je leunt zwaar op de stoel. Raak hem alleen licht aan.' },
+  { naam: 'Knie hoog, hand los boven de stoel', props: [stoel(338, -1)], tr: ['knN', 0, 1], fr: [
+      f(st({ aF: T(338, 196, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 196, -1), lN: T(366, 88, 1), fN: -10 }), 1.8, 5, 'Hou vast', 1)],
+    stap: ['Sta naast de stoel, je hand net boven de leuning.', 'Til je knie tot heuphoogte.', 'Hou vast en grijp de stoel als je wankelt.'], fout: 'Je hangt achterover. Maak je lang en blijf recht.' }] },
+
+openboek: { naam: 'Open boek', groep: 'Mobiliteit', mat: [], kant: ['Op je rechterzij', 'Op je linkerzij'], feel: 'borst en bovenrug', boven: 1,
+  v: [0, 1, 2].map(n => {
+    const b = o => Object.assign({ h: [320, 200], t: 180, hd: 180, lN: A(-84, 4), lF: A(-90, -2), aF: A(-90, -90), aN: A(-90, -90, 1), fN: -88, fF: -88, fk: 0 }, o);
+    const eind = n === 0 ? b({ aN: { a: [-90, -90], k: -.75, k2: .55 }, fk: .9 }) : b({ aN: A(-90, -90, -1, -1), fk: 1 });
+    if (n === 0) return { naam: 'Open boek met hand op je schouder', topview: 1, flip: 1, tro: [34, 0], vast: [104, -326, 392, 312], props: [{ k: 'matboven', x: 120, y: 30, w: 360, h: 280 }], tr: ['elN', 0, 1], fr: [
+      f(b({ aN: { a: [-90, -90], k: .75, k2: -.55 } }), 2.2, .6, 'Sluit', 2), f(eind, 2.4, 1.4, 'Open', 1)],
+      stap: ['Lig op je zij, knieën gebogen, hand op je schouder.', 'Draai je elleboog open naar achter.', 'Kijk mee en kom traag terug.'], fout: 'Je knieën komen los van elkaar. Hou ze samen.' };
+    return { naam: n === 1 ? 'Open boek' : 'Open boek met lang vasthouden', topview: 1, flip: 1, tro: [34, 0], vast: [104, -326, 392, 312], props: [{ k: 'matboven', x: 120, y: 30, w: 360, h: 280 }], tr: ['haN', 0, 1], fr: [
+      f(b({ aN: A(-90, -90, 1, 1) }), 2.4, .6, 'Sluit', 2), f(eind, 2.6, n === 1 ? 1.4 : 5, n === 1 ? 'Open' : 'Open en adem', 1)],
+      stap: ['Lig op je zij, knieën gebogen, armen voor je.', 'Draai je bovenste arm open naar de andere kant.', n === 1 ? 'Kijk je hand na en kom traag terug.' : 'Adem 2 keer rustig uit en kom terug.'], fout: 'Je knieën komen los van elkaar. Hou ze samen.' }; }) },
+
+/* ================= SESSIE B ================= */
+brug: { naam: 'Heupbrug', groep: 'Benen en billen', mat: [], load: 'elastiek', loadTxt: 'Elastiek net boven je knieën', feel: 'billen en achterkant van je benen',
+  v: [
+  { naam: 'Kleine heupbrug', tr: ['h', 0, 1], props: [mat(130, 300)], fr: [
+      f(rug(), 1.8, .6, 'Zak traag', 2), f(rug({ h: [293, 52], t: 199 }), 1.6, .8, 'Til je heupen', 1)],
+    stap: ['Lig op je rug, voeten plat, knieën gebogen.', 'Duw in je hielen en til je heupen een beetje.', 'Zak traag terug.'], fout: 'Je duwt met je nek. Laat je hoofd rustig liggen.' },
+  { naam: 'Heupbrug', tr: ['h', 0, 1], band: 'knie', props: [mat(130, 300)], fr: [
+      f(rug(), 2, .5, 'Zak traag', 2), f(rug({ h: [286, 73], t: 212 }), 1.8, 1, 'Til en knijp', 1)],
+    stap: ['Lig op je rug, voeten plat, knieën gebogen.', 'Til je heupen tot je lijf een rechte lijn is.', 'Knijp je billen samen en zak traag terug.'], fout: 'Je trekt je rug hol. Stop bij de rechte lijn.' },
+  { naam: 'Heupbrug met voetje lichten', tr: ['anN', 1, 2], band: 'knie', props: [mat(130, 300)], fr: [
+      f(rug(), 2, .5, 'Zak traag', 2), f(rug({ h: [286, 73], t: 212 }), 1.6, .5, 'Til je heupen', 0),
+      f(rug({ h: [286, 73], t: 212, lN: T(368, 40, 1) }), .8, .7, 'Rechtervoet los', 1), f(rug({ h: [286, 73], t: 212 }), .8, .3, 'Zet neer', 1),
+      f(rug({ h: [286, 73], t: 212, lF: T(368, 40, 1) }), .8, .7, 'Linkervoet los', 1), f(rug({ h: [286, 73], t: 212 }), .8, .3, 'Zet neer', 1)],
+    stap: ['Til je heupen tot je lijf een rechte lijn is.', 'Til om de beurt één voet een beetje op.', 'Zet beide voeten neer en zak traag.'], fout: 'Eén heup zakt weg. Hou ze even hoog.' }] },
+
+bandroei: { naam: 'Zittend roeien', groep: 'Bovenlichaam', mat: [], load: 'elastiek', loadTxt: 'Elastiek rond je voeten', feel: 'bovenrug, tussen je schouderbladen',
+  v: [
+  { naam: 'Roeien zonder elastiek, knieën gebogen', tr: ['elN', 0, 1], props: [mat(170, 260)], geenload: 1, fr: [
+      f({ h: [230, 22], lN: T(318, 9, 1), lF: T(318, 9, 1), aN: T(324, 104, -1), aF: T(324, 104, -1) }, 1.8, .4, 'Armen naar voor', 2),
+      f({ h: [230, 22], lN: T(318, 9, 1), lF: T(318, 9, 1), aN: T(250, 88, -1), aF: T(250, 88, -1) }, 1.6, 1, 'Trek naar achter', 1)],
+    stap: ['Zit rechtop op de mat, knieën gebogen.', 'Trek je ellebogen naar achter, langs je lijf.', 'Strek je armen traag weer uit.'], fout: 'Je zakt in elkaar. Maak je rug lang.' },
+  { naam: 'Zittend roeien', tr: ['elN', 0, 1], band: 'voet', props: [mat(170, 260)], fr: [
+      f({ h: [230, 22], lN: T(362, 13, 1), lF: T(362, 13, 1), fN: 82, fF: 82, aN: T(322, 84, -1), aF: T(322, 84, -1) }, 2, .4, 'Laat traag los', 2),
+      f({ h: [230, 22], lN: T(362, 13, 1), lF: T(362, 13, 1), fN: 82, fF: 82, aN: T(252, 82, -1), aF: T(252, 82, -1) }, 1.6, 1, 'Trek naar achter', 1)],
+    stap: ['Zit rechtop, benen licht gebogen voor je.', 'Trek je ellebogen naar achter, langs je lijf.', 'Laat je armen traag weer naar voor gaan.'], fout: 'Je leunt achterover. Alleen je armen bewegen.' },
+  { naam: 'Zittend roeien met 3 tellen vasthouden', tr: ['elN', 0, 1], band: 'voet', props: [mat(170, 260)], fr: [
+      f({ h: [230, 22], lN: T(362, 13, 1), lF: T(362, 13, 1), fN: 82, fF: 82, aN: T(322, 84, -1), aF: T(322, 84, -1) }, 2.4, .3, 'Laat traag los', 2),
+      f({ h: [230, 22], lN: T(362, 13, 1), lF: T(362, 13, 1), fN: 82, fF: 82, aN: T(246, 82, -1), aF: T(246, 82, -1) }, 1.6, 3, 'Trek en hou vast', 1)],
+    stap: ['Neem het elastiek korter vast, zit rechtop.', 'Trek naar achter en hou 3 tellen vast.', 'Laat je armen traag weer naar voor gaan.'], fout: 'Je trekt je schouders op. Hou ze laag.' }] },
+
+deadbug: { naam: 'Dead bug', groep: 'Rug en core', mat: [], feel: 'diepe buikspieren',
+  v: (() => { const d = o => rug(Object.assign({ lN: T(376, 102, 1), lF: T(376, 102, 1), aN: A(90, 90), aF: A(90, 90), fN: 60, fF: 60 }, o)); return [
+  { naam: 'Tenen tikken', tr: ['anN', 0, 1], props: [mat(130, 320)], fr: [
+      f(d({ aN: A(-6, 0), aF: A(-6, 0) }), 1.5, .3, 'Terug', 2), f(d({ aN: A(-6, 0), aF: A(-6, 0), lN: T(388, 18, 1), fN: 20 }), 1.8, .3, 'Tik de mat', 1),
+      f(d({ aN: A(-6, 0), aF: A(-6, 0) }), 1.5, .3, 'Terug', 2), f(d({ aN: A(-6, 0), aF: A(-6, 0), lF: T(388, 18, 1), fF: 20 }), 1.8, .3, 'Ander been', 1)],
+    stap: ['Lig op je rug, knieën boven je heupen.', 'Tik traag met één voet op de mat.', 'Breng je been terug en wissel.'], fout: 'Je onderrug komt los. Duw hem zacht in de mat.' },
+  { naam: 'Arm en been laten zakken', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 360)], fr: [
+      f(d(), 1.6, .3, 'Terug', 2), f(d({ lN: T(392, 18, 1), fN: 20, aF: A(162, 162) }), 2, .5, 'Laat zakken', 1),
+      f(d(), 1.6, .3, 'Terug', 2), f(d({ lF: T(392, 18, 1), fF: 20, aN: A(162, 162) }), 2, .5, 'Andere kant', 1)],
+    stap: ['Lig op je rug, armen en knieën omhoog.', 'Laat één arm en het andere been zakken.', 'Kom terug en wissel van kant.'], fout: 'Je onderrug komt los. Duw hem zacht in de mat.' },
+  { naam: 'Dead bug met gestrekt been', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 390)], fr: [
+      f(d(), 1.8, .3, 'Terug', 2), f(d({ lN: T(448, 40, 1), fN: 60, aF: A(162, 162) }), 2.4, .8, 'Strek je been', 1),
+      f(d(), 1.8, .3, 'Terug', 2), f(d({ lF: T(448, 40, 1), fF: 60, aN: A(162, 162) }), 2.4, .8, 'Andere kant', 1)],
+    stap: ['Lig op je rug, armen en knieën omhoog.', 'Strek één been net boven de mat, met de andere arm.', 'Kom terug en wissel van kant.'], fout: 'Je onderrug komt los. Hou je been dan wat hoger.' }]; })() },
+
+tandem: { naam: 'Voet voor voet staan', groep: 'Evenwicht', mat: [], muur: 1, hou: 1, kant: ['Rechtervoet voor', 'Linkervoet voor'], feel: 'enkels en buik', tip: 'Sta met je zij naast een muur.',
+  v: [
+  { naam: 'Voeten half voor elkaar', props: [{ k: 'achtermuur', x: 60, w: 480 }, { k: 'voeten', n: 0 }], fr: [
+      f(st({ aF: T(352, 196, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ h: [306, 160], aF: T(352, 196, -1), lN: T(322, 8, 1), lF: T(296, 8, 1) }), 1.5, 5, 'Hou vast', 1)],
+    stap: ['Sta naast de muur, één hand tegen de muur.', 'Zet één voet een halve voet naar voor.', 'Kijk recht vooruit en hou vast.'], fout: 'Je houdt je adem in. Blijf rustig ademen.' },
+  { naam: 'Hiel tegen tenen', props: [{ k: 'achtermuur', x: 60, w: 480 }, { k: 'voeten', n: 1 }], fr: [
+      f(st({ aF: T(352, 196, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ h: [306, 158], aF: T(352, 196, -1), lN: T(328, 8, 1), lF: T(288, 8, 1) }), 1.5, 5, 'Hou vast', 1)],
+    stap: ['Sta naast de muur, vingers licht tegen de muur.', 'Zet je hiel vlak voor de tenen van je andere voet.', 'Kijk recht vooruit en hou vast.'], fout: 'Je kijkt naar beneden. Kies een punt recht voor je.' },
+  { naam: 'Hiel tegen tenen, handen los', props: [{ k: 'achtermuur', x: 60, w: 480 }, { k: 'voeten', n: 1 }], fr: [
+      f(st({ aF: T(352, 196, -1), aN: A(-90, -75) }), 1.5, 1, 'Sta recht', 0), f(st({ h: [306, 158], aF: A(-70, 10), aN: A(-110, -10), lN: T(328, 8, 1), lF: T(288, 8, 1) }), 1.5, 5, 'Hou vast', 1)],
+    stap: ['Sta vlak naast de muur.', 'Zet je hiel vlak voor de tenen van je andere voet.', 'Haal je hand van de muur en hou vast.'], fout: 'Je staat te ver van de muur. Blijf binnen handbereik.' }] },
+
+roller: { naam: 'Bovenrug op de foamroller', groep: 'Mobiliteit', mat: ['foamroller'], feel: 'bovenrug en borst', tip: 'De roller ligt onder je schouderbladen, nooit onder je onderrug of nek.',
+  v: (() => { const r = o => rug(Object.assign({ h: [312, 21], t: 161, hd: 158, aN: T(196, 74, -1), aF: T(196, 74, -1), lN: T(388, 9, 1), lF: T(388, 9, 1) }, o)), pr = [mat(130, 320), { k: 'roller', x: 243, r: 14 }]; return [
+  { naam: 'Rustig liggen op de roller', props: pr, tr: ['hd', 0, 1], fr: [
+      f(r({ hd: 140, aN: T(204, 84, -1), aF: T(204, 84, -1) }), 2.5, 1, 'Adem in', 1), f(r(), 2.5, 1.5, 'Adem uit', 2)],
+    stap: ['Leg de roller dwars onder je schouderbladen.', 'Billen op de mat, handen achter je hoofd.', 'Adem rustig en laat je bovenrug zakken.'], fout: 'De roller ligt te laag. Hij blijft onder je schouderbladen.' },
+  { naam: 'Bovenrug strekken over de roller', props: pr, tr: ['hd', 0, 1], fr: [
+      f(r({ t: 159, hd: 138, c: 4, aN: T(204, 88, -1), aF: T(204, 88, -1) }), 2.2, .5, 'Kom terug', 2), f(r({ t: 168, c: -11, hd: 188, aN: T(188, 42, -1), aF: T(188, 42, -1) }), 2.6, 1.2, 'Leun achterover', 1)],
+    stap: ['Leg de roller dwars onder je schouderbladen.', 'Steun je hoofd en leun traag achterover.', 'Kom rustig terug, je billen blijven op de mat.'], fout: 'Je trekt je onderrug hol. Beweeg alleen je bovenrug.' },
+  { naam: 'Bovenrug rollen', props: pr, tr: ['h', 0, 1], fr: [
+      f(r({ h: [300, 40], t: 171, hd: 165, aN: T(178, 78, -1), aF: T(178, 78, -1) }), 2.6, .3, 'Rol omhoog', 1), f(r({ h: [328, 40], t: 171, hd: 165, aN: T(206, 78, -1), aF: T(206, 78, -1) }), 2.6, .3, 'Rol omlaag', 2)],
+    stap: ['Roller onder je schouderbladen, til je heupen op.', 'Duw met je voeten en rol een klein stukje.', 'Rol alleen tussen je schouderbladen heen en weer.'], fout: 'Je rolt tot je onderrug of nek. Hou het klein.' }]; })() },
+
+/* ================= SESSIE C ================= */
+hinge: { naam: 'Heupscharnier', groep: 'Benen en rug', mat: [], load: 'gewicht', loadTxt: '1 gewicht in elke hand', feel: 'achterkant van je benen en billen',
+  v: [
+  { naam: 'Kleine buiging, handen op je benen', props: [], tr: ['haN', 0, 1], fr: [
+      f(st({ aN: T(318, 160, -1), aF: T(318, 160, -1) }), 1.8, .5, 'Kom recht', 2), f({ h: [272, 154], t: 56, hd: 62, aN: T(312, 118, -1), aF: T(312, 118, -1) }, 2.2, .4, 'Billen naar achter', 1)],
+    stap: ['Sta recht, handen op je bovenbenen.', 'Duw je billen naar achter, handen glijden tot je knie.', 'Duw je heupen naar voor en kom recht.'], fout: 'Je buigt vooral je knieën. De beweging zit in je heupen.' },
+  { naam: 'Heupscharnier', w: '2', props: [], tr: ['h', 0, 1], fr: [
+      f(st({ aN: A(-88, -82), aF: A(-88, -82) }), 1.8, .5, 'Kom recht', 2), f({ h: [256, 148], t: 32, hd: 38, aN: A(-94, -92), aF: A(-94, -92) }, 2.4, .4, 'Billen naar achter', 1)],
+    stap: ['Sta recht, knieën licht gebogen.', 'Duw je billen naar achter, je rug blijft recht.', 'Duw je heupen naar voor en kom recht.'], fout: 'Je rug wordt bol. Maak je borst breed en kijk schuin voor je.' },
+  { naam: 'Heupscharnier met één voet naar achter', w: '2', props: [], tr: ['h', 0, 1], fr: [
+      f(st({ lF: T(262, 20, 1), fF: -50, aN: A(-88, -82), aF: A(-88, -82) }), 1.8, .5, 'Kom recht', 2), f({ h: [256, 148], t: 32, hd: 38, lF: T(250, 20, 1), fF: -50, aN: A(-94, -92), aF: A(-94, -92) }, 2.4, .4, 'Billen naar achter', 1)], kant: ['Rechtervoet voor', 'Linkervoet voor'],
+    stap: ['Zet één voet wat naar achter, op je tenen.', 'Duw je billen naar achter, je rug blijft recht.', 'Duw in je voorste voet en kom recht.'], fout: 'Je leunt op je achterste voet. Je voorste been doet het werk.' }] },
+
+druk: { naam: 'Schouderdruk', groep: 'Bovenlichaam', mat: ['stoel'], load: 'gewicht', loadTxt: '1 gewicht in elke hand', feel: 'schouders en bovenarmen',
+  v: [
+  { naam: 'Zittend schuin naar voor duwen', props: [stoel(222, -1)], tr: ['haN', 0, 1], fr: [
+      f(zit({ aN: A(-62, 78), aF: A(-62, 78) }), 1.8, .5, 'Laat zakken', 2), f(zit({ aN: A(38, 42), aF: A(38, 42) }), 1.6, .6, 'Duw schuin omhoog', 1)],
+    stap: ['Zit rechtop, handen naast je schouders.', 'Duw je handen schuin naar voor en omhoog.', 'Laat je handen traag zakken.'], fout: 'Je trekt je schouders naar je oren. Hou je nek lang.' },
+  { naam: 'Zittende schouderdruk', w: '2', props: [stoel(222, -1)], tr: ['haN', 0, 1], fr: [
+      f(zit({ aN: A(-62, 82), aF: A(-62, 82) }), 1.8, .5, 'Laat zakken', 2), f(zit({ aN: A(72, 86), aF: A(72, 86) }), 1.6, .6, 'Duw omhoog', 1)],
+    stap: ['Zit rechtop, handen naast je schouders.', 'Duw je handen recht omhoog.', 'Laat je handen traag zakken.'], fout: 'Je trekt je rug hol. Span je buik licht op.' },
+  { naam: 'Staande schouderdruk', w: '2', props: [], tr: ['haN', 0, 1], fr: [
+      f(st({ aN: A(-62, 82), aF: A(-62, 82) }), 1.8, .5, 'Laat zakken', 2), f(st({ aN: A(72, 86), aF: A(72, 86) }), 1.6, .6, 'Duw omhoog', 1)],
+    stap: ['Sta recht, handen naast je schouders.', 'Span je buik en billen, duw recht omhoog.', 'Laat je handen traag zakken.'], fout: 'Je leunt achterover. Hou je ribben laag.' }] },
+
+zijplank: { naam: 'Zijplank op de knieën', groep: 'Rug en core', mat: [], kant: ['Steun op je rechterarm', 'Steun op je linkerarm'], feel: 'zijkant van je buik en heup',
+  v: (() => { const z = o => Object.assign({ h: [312, 20], t: 153, hd: 150, fk: 1, aF: A(-90, 188, 1, .55), aN: A(-24, -30), lN: A(-6, 20, 1, .45), lF: A(-6, 14, 1, .45), fN: 20, fF: 20 }, o);
+    const hoog = o => z(Object.assign({ h: [314, 44], t: 168, hd: 166, aN: A(-14, -18), lN: A(-22, 14, 1, .45), lF: A(-22, 8, 1, .45) }, o)), pr = [mat(130, 320)]; return [
+  { naam: 'Heup optillen en zakken', props: pr, tr: ['h', 0, 1], fr: [
+      f(z(), 1.8, .6, 'Zak traag', 2), f(hoog(), 1.8, 1, 'Til je heup', 1)],
+    stap: ['Lig op je zij, steun op je onderarm, knieën gebogen.', 'Til je heup van de mat.', 'Zak traag terug.'], fout: 'Je hangt in je schouder. Duw de vloer weg.' },
+  { naam: 'Zijplank vasthouden', props: pr, tr: ['h', 0, 1], fr: [
+      f(z(), 1.8, 1.2, 'Rust even', 2), f(hoog(), 1.8, 6, 'Hou vast', 1)],
+    stap: ['Lig op je zij, elleboog onder je schouder.', 'Til je heup en hou 6 tellen vast.', 'Zak, rust even en herhaal.'], fout: 'Je heup zakt weg. Hou een rechte lijn van knie tot hoofd.' },
+  { naam: 'Zijplank met been omhoog', props: pr, tr: ['anN', 1, 2], fr: [
+      f(z({ lN: A(-8, -4, 1, 1), fN: 10 }), 1.8, 1, 'Zak en rust', 2), f(hoog({ lN: A(-16, -14, 1, 1), fN: 10 }), 1.8, .5, 'Til je heup', 0), f(hoog({ lN: A(10, 12, 1, 1), fN: 24 }), 1.4, 1.5, 'Been omhoog', 1), f(hoog({ lN: A(-16, -14, 1, 1), fN: 10 }), 1.4, .5, 'Been omlaag', 1)],
+    stap: ['Til je heup, je bovenste been is gestrekt.', 'Til je bovenste been op en laat het zakken.', 'Zak, rust even en herhaal.'], fout: 'Je rolt achterover. Hou je heupen boven elkaar.' }]; })() },
+
+zijbeen: { naam: 'Been zijwaarts heffen', groep: 'Evenwicht', mat: ['stoel'], kant: BEEN, feel: 'zijkant van je heup', tip: 'Sta naast de leuning en hou ze vast.',
+  v: (() => { const z = o => Object.assign({ h: [300, 160], aN: A(-100, -88), aF: T(376, 176, 1), lN: A(-94, -91), lF: A(-86, -89) }, o), pr = [stoel(380, -1)]; return [
+  { naam: 'Voet opzij tikken', front: 1, props: pr, tr: ['anN', 0, 1], fr: [
+      f(z(), 1.4, .4, 'Terug', 2), f(z({ lN: A(-111, -111) }), 1.4, .5, 'Tik opzij', 1)],
+    stap: ['Sta naast de stoel, hand op de leuning.', 'Tik met je voet opzij op de grond.', 'Breng je voet traag terug.'], fout: 'Je leunt mee opzij. Blijf rechtop staan.' },
+  { naam: 'Been zijwaarts heffen', front: 1, props: pr, tr: ['anN', 0, 1], fr: [
+      f(z(), 1.6, .4, 'Laat zakken', 2), f(z({ lN: A(-126, -126) }), 1.6, .8, 'Hef opzij', 1)],
+    stap: ['Sta naast de stoel, hand op de leuning.', 'Hef je been opzij, je tenen wijzen naar voor.', 'Laat traag zakken.'], fout: 'Je leunt mee opzij. Hef liever lager en blijf recht.' },
+  { naam: 'Been heffen en 3 tellen vasthouden', front: 1, props: pr, tr: ['anN', 0, 1], fr: [
+      f(z({ aF: A(-55, -10) }), 1.8, .3, 'Laat zakken', 2), f(z({ aF: A(-55, -10), lN: A(-126, -126) }), 1.6, 3, 'Hef en hou vast', 1)],
+    stap: ['Sta naast de stoel, je hand net boven de leuning.', 'Hef je been opzij en hou 3 tellen vast.', 'Laat traag zakken en grijp de stoel als je wankelt.'], fout: 'Je gaat te snel. Traag werkt beter.' }]; })() },
+
+katkoe: { naam: 'Kat-koe', groep: 'Mobiliteit', mat: [], feel: 'je hele rug, soepel',
+  v: [
+  { naam: 'Kat-koe op de stoel', mat: ['stoel'], props: [stoel(222, -1)], tr: ['hd', 1, 0], fr: [
+      f(zit({ t: 86, c: -10, hd: 112, aN: T(320, 104, -1), aF: T(320, 104, -1) }), 2.4, .6, 'Borst vooruit', 2), f(zit({ t: 72, c: 17, hd: 28, aN: T(320, 104, -1), aF: T(320, 104, -1) }), 2.4, .6, 'Maak je rug bol', 1)],
+    stap: ['Zit vooraan op de stoel, handen op je knieën.', 'Maak je rug bol en laat je hoofd zakken.', 'Maak je lang en duw je borst naar voor.'], fout: 'Je gaat te snel. Beweeg op je ademhaling.' },
+  { naam: 'Kat-koe', props: [mat(120, 270)], tr: ['hd', 1, 0], fr: [
+      f(vier({ c: -14, hd: 46 }), 2.4, .6, 'Borst vooruit', 2), f(vier({ c: 24, hd: -48 }), 2.4, .6, 'Maak je rug bol', 1)],
+    stap: ['Steun op handen en knieën.', 'Maak je rug bol en laat je hoofd hangen.', 'Laat je buik zakken en kijk naar voor.'], fout: 'Je gaat te snel. Beweeg op je ademhaling.' },
+  { naam: 'Kat-koe en billen naar je hielen', props: [mat(110, 300)], tr: ['h', 2, 3], fr: [
+      f(vier(), 1.8, .2, 'Kom terug', 2), f(vier({ c: -14, hd: 46 }), 2, .5, 'Borst vooruit', 1), f(vier({ c: 24, hd: -48 }), 2.2, .5, 'Maak je rug bol', 0),
+      f(vier({ h: [172, 57], t: -1, hd: -20, c: 8, aN: T(352, 8, 1), aF: T(352, 8, 1) }), 2.4, 1.2, 'Billen naar je hielen', 2)],
+    stap: ['Maak je rug bol, op handen en knieën.', 'Laat je buik zakken en kijk naar voor.', 'Zak met je billen naar je hielen en kom terug.'], fout: 'Je houdt je adem in. Adem uit als je zakt.' }] },
+};
+
+/* ================= OPWARMING ================= */
+const WARM = {
+marcheren: { naam: 'Marcheren op de plaats', v1: { tr: ['knN', 0, 1], props: [], fr: [
+    f(st({ lN: T(300, 8, 1), aN: A(-120, -50), aF: A(-60, 10) }), .45, .05, 'Stap rustig', 0), f(st({ lN: T(334, 78, 1), fN: -15, aN: A(-120, -50), aF: A(-60, 10) }), .45, .1, 'Stap rustig', 1),
+    f(st({ lN: T(300, 8, 1), aN: A(-60, 10), aF: A(-120, -50) }), .45, .05, 'Stap rustig', 0), f(st({ lF: T(334, 78, 1), fF: -15, aN: A(-60, 10), aF: A(-120, -50) }), .45, .1, 'Stap rustig', 1)],
+  stap: ['Sta recht en stap op de plaats.', 'Til je knieën rustig op, zwaai je armen mee.'], fout: 'Zet je voeten zacht neer.' } },
+schouders: { naam: 'Schouders rollen', v1: { front: 1, tr: [['shN', 0, 1], ['shF', 0, 1]], props: [], fr: [
+    f({ h: [300, 160], aN: A(-100, -88), aF: A(-80, -92), lN: A(-94, -91), lF: A(-86, -89), su: -5 }, 1.2, .3, 'Naar beneden', 1), f({ h: [300, 160], aN: A(-104, -90), aF: A(-76, -90), lN: A(-94, -91), lF: A(-86, -89), su: 13 }, 1.2, .2, 'Omhoog', 0)],
+  stap: ['Trek je schouders op naar je oren.', 'Rol ze naar achter en naar beneden.'], fout: 'Laat je armen los hangen.' } },
+armen: { naam: 'Armen omhoog', v1: { front: 1, tr: [['haN', 0, 1], ['haF', 0, 1]], props: [], fr: [
+    f({ h: [300, 160], aN: A(-104, -94), aF: A(-76, -86), lN: A(-96, -91), lF: A(-84, -89) }, 2, .3, 'Adem uit', 1), f({ h: [300, 160], aN: A(-248, -262), aF: A(68, 82), lN: A(-96, -91), lF: A(-84, -89) }, 2, .4, 'Adem in', 0)],
+  stap: ['Adem in en breng je armen opzij omhoog.', 'Adem uit en laat ze zakken.'], fout: 'Hou je schouders laag.' } },
+minisquat: { naam: 'Kleine kniebuigingen', v1: { tr: ['h', 0, 1], props: [], fr: [
+    f(st({ aN: A(-60, -10), aF: A(-60, -10) }), 1.3, .2, 'Kom recht', 1), f({ h: [262, 124], t: 66, hd: 80, aN: A(-5, 5), aF: A(-5, 5) }, 1.5, .2, 'Zak een beetje', 0)],
+  stap: ['Zak een klein beetje door je knieën.', 'Kom weer rustig recht.'], fout: 'Duw je billen naar achter, niet je knieën naar voor.' } },
+hielen: { naam: 'Hielen heffen bij de muur', v1: { tr: ['h', 0, 1], props: [muur(388)], fr: [
+    f(st({ aN: T(384, 212, -1), aF: T(384, 212, -1) }), 1.4, .2, 'Zak traag', 1), f(st({ h: [306, 180], aN: T(384, 222, -1), aF: T(384, 222, -1), lN: T(303, 28, 1), lF: T(303, 28, 1), fN: -46, fF: -46 }), 1.2, .5, 'Op je tenen', 0)],
+  stap: ['Handen tegen de muur, kom op je tenen.', 'Zak traag terug op je hielen.'], fout: 'Blijf recht, leun niet op de muur.' } },
+};
+/* ================= STRETCHEN ================= */
+const STRETCH = {
+hamstring: { naam: 'Achterkant van je been', kant: BEEN, v1: { props: [mat(130, 310)], tr: ['anN', 0, 1], fr: [
+    f(rug({ lN: T(348, 86, 1), fN: 40, aN: T(280, 74, 1), aF: T(280, 74, 1) }), 1.8, .8, 'Hou je been vast', 0), f(rug({ lN: T(318, 168, 1), fN: 20, aN: T(284, 78, 1), aF: T(284, 78, 1) }), 2.4, 6, 'Hou vast en adem', 1)],
+  stap: ['Lig op je rug en hou één been achter je dij vast.', 'Strek je knie tot je een zachte rek voelt.'], fout: 'Trek niet tot het pijn doet.' } },
+knieborst: { naam: 'Knieën naar je borst', v1: { props: [mat(130, 300)], tr: ['knN', 0, 1], fr: [
+    f(rug({ aN: T(290, 40, 1), aF: T(290, 40, 1) }), 2, .8, 'Neem je knieën vast', 0), f(rug({ lN: T(316, 56, 1), lF: T(316, 56, 1), fN: 20, fF: 20, aN: T(262, 84, 1), aF: T(262, 84, 1) }), 2.2, 6, 'Hou vast en adem', 1)],
+  stap: ['Lig op je rug en neem je knieën vast.', 'Trek ze zacht naar je borst en adem uit.'], fout: 'Hou je hoofd op de mat.' } },
+kind: { naam: 'Billen naar je hielen', v1: { props: [mat(110, 300)], tr: ['h', 0, 1], fr: [
+    f(vier(), 2, .8, 'Handen en knieën', 0), f(vier({ h: [172, 57], t: -1, hd: -20, c: 8, aN: T(352, 8, 1), aF: T(352, 8, 1) }), 2.4, 6, 'Hou vast en adem', 1)],
+  stap: ['Steun op handen en knieën.', 'Zak met je billen naar je hielen, armen lang.'], fout: 'Laat je schouders zacht zakken.' } },
+kuit: { naam: 'Kuit bij de muur', kant: BEEN, kantTxt: 'achteraan', v1: { props: [muur(404)], tr: ['h', 0, 1], fr: [
+    f({ h: [300, 158], t: 86, aN: T(400, 208, -1), aF: T(400, 208, -1), lN: T(262, 8, 1), lF: T(330, 8, 1) }, 1.8, .8, 'Eén been naar achter', 0), f({ h: [312, 146], t: 78, aN: T(400, 208, -1), aF: T(400, 208, -1), lN: T(245, 8, 1), lF: T(334, 8, 1) }, 2.2, 6, 'Hou vast en adem', 1)],
+  stap: ['Handen tegen de muur, één been naar achter.', 'Buig je voorste knie, je achterste hiel blijft op de grond.'], fout: 'Je voeten wijzen recht naar voor.' } },
+heupbuiger: { naam: 'Voorkant van je heup', kant: BEEN, kantTxt: 'achteraan', v1: { props: [mat(160, 260)], tr: ['h', 0, 1], fr: [
+    f({ h: [282, 90], lN: T(206, 12, 1), fN: 180, lF: T(352, 8, 1), aN: T(340, 100, -1), aF: T(340, 100, -1) }, 1.8, .8, 'Kniel met één been', 0), f({ h: [304, 84], t: 93, lN: T(206, 12, 1), fN: 180, lF: T(352, 8, 1), aN: T(362, 96, -1), aF: T(362, 96, -1) }, 2.2, 6, 'Hou vast en adem', 1)],
+  stap: ['Kniel op één knie, je andere voet staat vooraan.', 'Schuif je heupen naar voor, je lijf blijft recht.'], fout: 'Trek je rug niet hol.' } },
+};
+const SESSIES = {
+  A: { oef: ['squat', 'roeien', 'birddog', 'eenbeen', 'openboek'], stretch: [['hamstring', 0], ['hamstring', 1], ['knieborst'], ['kind']] },
+  B: { oef: ['brug', 'bandroei', 'deadbug', 'tandem', 'roller'], stretch: [['kuit', 0], ['kuit', 1], ['heupbuiger', 0], ['heupbuiger', 1]] },
+  C: { oef: ['hinge', 'druk', 'zijplank', 'zijbeen', 'katkoe'], stretch: [['heupbuiger', 0], ['heupbuiger', 1], ['knieborst'], ['kind']] },
+};
+/* Vervanging bij pijn: beweging die die streek ontziet, zonder extra materiaal */
+const VERVANG = { rug: ['schouders', 'hielen', 'marcheren'], been: ['armen', 'schouders'], arm: ['hielen', 'minisquat', 'marcheren'], anders: ['marcheren', 'schouders', 'armen'] };
+
+const APP = document.getElementById('app'), $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const euro = n => '€ ' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ','));
+/* ---------- datum ---------- */
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const nu = () => new Date(Date.now() + (window.__dag || 0) * 864e5), vandaag = () => iso(nu());
+const uit = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const plus = (s, n) => { const d = uit(s); d.setDate(d.getDate() + n); return iso(d); };
+const mooi = s => uit(s).toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long' });
+/* ---------- opslag ---------- */
+const KEY = 'veerkracht1', LEEG = () => ({ v: 1, naam: '', start: false, gezond: null, ok: false, doel: null, pot: 0, behaald: [], sessies: [], beloond: [], oef: {}, geluid: true, stem: true, gezien: {}, live: null });
+let D = LEEG();
+try { const r = localStorage.getItem(KEY); if (r) D = Object.assign(LEEG(), JSON.parse(r)); } catch (e) { }
+function bewaar() { try { localStorage.setItem(KEY, JSON.stringify(D)); return true; } catch (e) { return false; } }
+const oefD = k => D.oef[k] || (D.oef[k] = { s: 1, keer: 0, pijn: 0, zone: '' });
+/* ---------- geluid, stem, scherm aan ---------- */
+let AC;
+function geluidAan() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { } }
+function piep(f = 660, d = .16, w = 0, v = .35) { if (!D.geluid || !AC) return; try { const t = AC.currentTime + w, o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .03); } catch (e) { } }
+const gong = () => { piep(523, .5); piep(784, .7, .14); }, klaar = () => { piep(784, .3); piep(523, .6, .16); }, fanfare = () => [523, 659, 784, 1047].forEach((f, i) => piep(f, .5, i * .13));
+function stemKeuze() { try { const v = speechSynthesis.getVoices().filter(v => /^nl/i.test(v.lang)); const p = v => (/be/i.test(v.lang.slice(2)) ? 4 : 0) + (/premium|enhanced|verbeterd/i.test(v.name + v.voiceURI) ? 5 : 0) + (v.localService ? 1 : 0); return v.sort((a, b) => p(b) - p(a))[0]; } catch (e) { } }
+function zeg(t, zacht) { if (!D.stem || !('speechSynthesis' in window)) return; try { if (zacht && (speechSynthesis.speaking || speechSynthesis.pending)) return; if (!zacht) speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t), v = stemKeuze(); if (v) u.voice = v; u.lang = v ? v.lang : 'nl-BE'; u.rate = .95; speechSynthesis.speak(u); (window.__gezegd = window.__gezegd || []).push(t); } catch (e) { } }
+const stil = () => { try { speechSynthesis.cancel(); } catch (e) { } };
+let slot, vid, wilAan = false;
+async function schermAan() {
+  wilAan = true;
+  try { if (navigator.wakeLock && (!slot || slot.released)) slot = await navigator.wakeLock.request('screen'); } catch (e) { }
+  const m = navigator.userAgent.match(/Version\/(\d+)\.(\d+)/), oud = m && +m[1] + m[2] / 10 < 18.4; // fout in oudere beginscherm-apps
+  if (!navigator.wakeLock || oud) { try { if (!vid) { vid = document.createElement('video'); vid.setAttribute('playsinline', ''); vid.loop = true; vid.title = 'Veerkracht'; vid.src = window.STILVIDEO; vid.addEventListener('timeupdate', () => { if (vid.currentTime > .5) vid.currentTime = Math.random() * .3; }); } vid.play().catch(() => { }); } catch (e) { } }
+}
+function schermUit() { wilAan = false; try { slot && slot.release(); } catch (e) { } slot = null; vid && vid.pause(); }
+/* ---------- figuur in een kader ---------- */
+let figs = [];
+function fig(el, v, o = {}) { if (!el) return; el.innerHTML = '<svg role="img" aria-label="Voorbeeld van de beweging" preserveAspectRatio="xMidYMid meet" style="overflow:visible"></svg>'; const F = { el: el.firstChild, v, o, t: 0, i: -1 }; const t = tijd => { const s = FIG.svg(v, tijd, o); if (F.vb !== s.vb) F.el.setAttribute('viewBox', F.vb = s.vb); F.el.innerHTML = s.g; F.i = s.i; }; F.teken = t; t(o.t0 || 0); figs.push(F); return F; }
+let vorige = 0;
+function lus(ts) { const dt = Math.min(.25, (ts - vorige) / 1000) * (window.__snel || 1); vorige = ts; if (S && S.scherm) tik(dt); else for (const F of figs) if (F.o.loop) F.teken(F.t += dt); requestAnimationFrame(lus); }
+function toon(html) { figs = []; APP.innerHTML = html; const o = $('.over'); o && o.remove(); }
+function vraag(html, knoppen) { const o = document.createElement('div'); o.className = 'over'; o.innerHTML = `<div role="dialog" aria-modal="true">${html}<div class="pag" style="height:auto"></div></div>`; const b = $('.pag', o); for (const [t, k, fn] of knoppen) { const e = document.createElement('button'); e.className = k; e.textContent = t; e.onclick = () => { o.remove(); fn && fn(); }; b.append(e); } document.body.append(o); return o; }
+const klik = m => { for (const s in m) document.querySelectorAll(s).forEach(e => e.onclick = ev => m[s](e, ev)); };
+
+/* ---------- schema ---------- */
+const laatste = () => D.sessies.length ? D.sessies[D.sessies.length - 1].d : null;
+const volgende = () => { const l = laatste(); if (!l) return vandaag(); const v = plus(l, 2); return v < vandaag() ? vandaag() : v; };
+const typeNu = () => 'ABC'[D.sessies.length % 3];
+/* ---------- moeilijkheid: 0 makkelijk, 1 basis, 2 basis met gewicht/elastiek, 3 meer herhalingen, 4 trager, 5 zwaarder, 6 zwaarder + meer ---------- */
+const ladder = k => { const o = OEF[k]; return [0, 1, ...(o.load ? [2] : []), 3, ...(o.hou ? [] : [4]), 5, 6]; };
+const lichter = (k, s) => s >= 5 ? 3 : s >= 2 ? 1 : s === 1 ? 0 : null;
+const NIV = ['makkelijke versie', 'basis', 'basis', 'basis, meer herhalingen', 'basis, traag', 'moeilijke versie', 'moeilijke versie, meer herhalingen'];
+function los(st, lv) { // stap -> alles wat het scherm nodig heeft
+  const bieb = st.k === 'work' && !st.alt ? null : WARM[st.ex] || STRETCH[st.ex];
+  if (bieb) { const v = bieb.v1, k = bieb.kant, i = st.kant || 0; const c = FIG.cyc(v.fr), hou = st.k === 'stretch', d = hou ? 33 : st.alt ? 35 : 27;
+    return { o: bieb, v, naam: bieb.naam, w: false, hou, duur: hou ? d : Math.round(d / c) * c, cyc: c, kant: k ? k[i] + (bieb.kantTxt ? ' ' + bieb.kantTxt : '') : '', m: k && i === 1, stap: v.stap, fout: v.fout }; }
+  const o = OEF[st.ex], s = lv[st.ex], n = s === 0 ? 0 : s >= 5 ? 2 : 1, b = o.v[n], w = !!(o.load && s >= 2), sec = [35, 35, 35, 45, 45, 35, 45][s];
+  let fr = w && b.wfr ? b.wfr : b.fr; if (s === 4) fr = fr.map(f => Object.assign({}, f, { d: f.d * 1.5 }));
+  const v = Object.assign({}, b, { fr }), c = FIG.cyc(fr), k = b.kant || (o.kant && (!o.kantV || o.kantV.includes(n)) ? o.kant : null);
+  const reps = o.hou ? 0 : Math.max(2, Math.round(sec / c));
+  return { o, v, naam: b.naam, w, hou: !!o.hou, duur: o.hou ? sec : reps * c, cyc: c, reps, kant: k ? k[st.set] + (o.kantTxt ? ' ' + o.kantTxt : '') : '', m: k && st.set === 1, stap: b.stap, fout: b.fout, badge: w ? o.loadTxt : o.load && s < 2 ? 'Zonder ' + o.load : '' };
+}
+function maakSessie(type) {
+  const lv = {}, steps = []; Object.keys(WARM).forEach(ex => steps.push({ k: 'warm', ex }));
+  const alts = [];
+  for (const k of SESSIES[type].oef) { const q = oefD(k); lv[k] = q.s; let st = { k: 'work', ex: k };
+    if (q.pijn >= 2) { const a = VERVANG[q.zone || 'anders'].find(x => !alts.includes(x)) || VERVANG[q.zone || 'anders'][0]; alts.push(a); st = { k: 'work', ex: a, alt: k }; }
+    for (let s = 0; s < 2; s++) steps.push(Object.assign({ set: s }, st)); }
+  SESSIES[type].stretch.forEach(([ex, kant]) => steps.push({ k: 'stretch', ex, kant }));
+  return { type, steps, lv, i: 0, hard: {}, pijn: {}, d: vandaag() };
+}
+const prepTijd = (st, i, a) => st.k === 'warm' ? (i ? 6 : 12) : st.k === 'stretch' ? 8 : a[i - 1] && a[i - 1].k === 'warm' ? 25 : 30;
+const totaal = s => s.steps.reduce((t, st, i) => t + prepTijd(st, i, s.steps) + los(st, s.lv).duur, 0);
+function spullen(s) { const m = []; for (const st of s.steps) { if (st.k !== 'work' || st.alt) continue; const o = OEF[st.ex], n = s.lv[st.ex], b = o.v[n === 0 ? 0 : n >= 5 ? 2 : 1]; for (const p of b.props || []) { if (p.k === 'stoel') m.push('stoel'); if (p.k === 'roller') m.push('foamroller'); } if (o.load && n >= 2) m.push(o.load); } return [...new Set(m)]; }
+
+/* ---------- plaatjes ---------- */
+const IC = {
+  mat: '<svg viewBox="0 0 120 90"><path d="M12 62L40 34H112L86 62Z" fill="#7FA08A"/><circle cx="26" cy="52" r="16" fill="#5E8370"/><circle cx="26" cy="52" r="7" fill="#A9C2AF"/></svg>',
+  stoel: '<svg viewBox="0 0 120 180"><g stroke-linecap="round" fill="none"><path d="M30 105L26 172M92 105L96 172" stroke="#80522B" stroke-width="9"/><path d="M30 105L24 14" stroke="#A9713F" stroke-width="10"/><path d="M27 60L24 14" stroke="#A9713F" stroke-width="18"/><path d="M28 104H94" stroke="#A9713F" stroke-width="14"/></g></svg>',
+  gewicht: '<svg viewBox="0 0 160 90"><g fill="#2B1B33"><rect x="30" y="38" width="100" height="13" rx="6"/><rect x="14" y="14" width="26" height="62" rx="10"/><rect x="120" y="14" width="26" height="62" rx="10"/></g><text x="80" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#2B1B33">3 kg</text></svg>',
+  elastiek: '<svg viewBox="0 0 160 90"><path d="M20 45C20 5 140 5 140 45S20 85 20 45Z" fill="none" stroke="#E0245E" stroke-width="13"/></svg>',
+  foamroller: '<svg viewBox="0 0 160 90"><path d="M34 18H128V72H34Z" fill="#3B78C4"/><ellipse cx="128" cy="45" rx="13" ry="27" fill="#3B78C4"/><ellipse cx="34" cy="45" rx="13" ry="27" fill="#8FB7E8"/><ellipse cx="34" cy="45" rx="6" ry="12" fill="#2B1B33"/></svg>' };
+const STANDAARDFOTO = '<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#FFD79B"/><circle cx="285" cy="82" r="38" fill="#F29A2E"/><path d="M0 150Q90 70 190 140T400 110V220H0Z" fill="#4E9A8F"/><path d="M0 185Q130 120 250 175T400 165V220H0Z" fill="#0F5F5B"/></svg>';
+const foto = (d, id) => d && d.foto ? `<div class="foto" ${id || ''} style="background-image:url('${esc(d.foto)}')"></div>` : `<div class="foto" ${id || ''}>${STANDAARDFOTO}</div>`;
+const nog = d => Math.max(0, Math.ceil((d.bedrag - d.saldo) / 5)), nogTxt = d => nog(d) === 1 ? 'nog 1 sessie te gaan' : `nog ${nog(d)} sessies te gaan`, pct = d => Math.min(100, d.saldo / d.bedrag * 100);
+const balk = d => `<div class="balk"><i style="width:${pct(d)}%"></i></div>`;
+
+/* ---------- startscherm ---------- */
+function home() {
+  S = null; schermUit(); stil();
+  if (!D.start) return welkom();
+  if (D.live && D.live.d !== vandaag()) { D.live = null; bewaar(); }
+  const rust = volgende() > vandaag(), t = typeNu(), d = D.doel; let L;
+  if (!D.ok) L = `<h2>Eerst even overleggen</h2><p>${D.alarm ? 'Je kreeg klachten tijdens een sessie.' : 'Je gaf een gezondheidspunt aan.'} Bespreek het eerst met je huisarts of kinesist.</p><div style="flex:1"></div><button class="pri groot" id="okk">Ik heb overlegd en mag starten</button>`;
+  else if (rust) L = `<h1>Vandaag rust</h1><p>Goed gedaan. Je spieren worden sterker terwijl je rust.</p><div class="fig" id="f"></div><div class="kaart"><span class="s">Volgende sessie</span><h2>${mooi(volgende())}</h2></div>`;
+  else { const s = maakSessie(t), n = SESSIES[t].oef.map(k => OEF[k].groep.split(' ')[0].toLowerCase());
+    L = `<div><span class="s">Vandaag</span><h1>Sessie ${t}</h1><p>${Math.round(totaal(s) / 60)} minuten, voor je hele lijf</p></div><div class="fig" id="f"></div><button class="pri groot" id="go">${D.live ? 'Ga verder' : 'Start'}</button>`; }
+  toon(`<div class="pag"><div class="kop"><h2>Dag${D.naam ? ' ' + esc(D.naam) : ''}</h2><span class="s">${mooi(vandaag())}</span></div><div class="home"><section class="kaart van">${L}</section>
+  <section class="kaart">${d ? `<div class="tussen"><h2>${esc(d.naam)}</h2></div>${foto(d)}${balk(d)}<div class="tussen num"><b>${euro(d.saldo)} van ${euro(d.bedrag)}</b><span class="s">${d.saldo >= d.bedrag ? 'Doel bereikt!' : nogTxt(d)}</span></div>${d.saldo >= d.bedrag ? '<button class="geel" id="bereikt">Bekijk je beloning</button>' : ''}` : `<h2>Waar spaar je voor?</h2>${foto()}<p>${D.pot ? `Er staat al ${euro(D.pot)} klaar.` : 'Elke sessie levert 5 euro op.'}</p><button class="geel" id="nieuw">Kies een spaardoel</button>`}</section></div>
+  <div class="nav"><button id="kal">Kalender</button><button id="oef">Oefeningen</button><button id="ins">Instellingen</button></div></div>`);
+  const toonK = rust ? 'katkoe' : SESSIES[t].oef[0]; fig($('#f'), OEF[toonK].v[1], { loop: 1, still: 1 });
+  setTimeout(ververs, 0);
+  klik({ '#go': () => { geluidAan(); D.live ? hervat() : klaarleggen(t); }, '#okk': () => { D.ok = true; D.alarm = false; bewaar(); home(); }, '#kal': () => kalender(), '#oef': lijst, '#ins': instel, '#nieuw': () => doelForm(), '#bereikt': bereikt });
+}
+/* ---------- eerste start ---------- */
+function welkom() {
+  toon(`<div class="midden"><h1>Sterk, soepel en stabiel</h1><p>Om de twee dagen een kwartiertje bewegen. Een getekende vrouw doet elke oefening voor en een stem telt mee. Elke sessie levert 5 euro op voor iets leuks.</p><label>Hoe heet je? <input type="text" id="n" maxlength="24" autocomplete="off" value="${esc(D.naam)}"></label><button class="pri groot" id="v">Beginnen</button><button id="imp">Ik heb een back-up</button></div>`);
+  klik({ '#v': () => { D.naam = $('#n').value.trim(); bewaar(); geluidAan(); gezond(); }, '#imp': importeer });
+}
+const VR = ['Heb je nu pijn of andere klachten?', 'Ben je ooit geopereerd aan je rug, een gewricht, je buik of je hart?', 'Heb je osteoporose of broze botten?', 'Heb je een hartprobleem of hoge bloeddruk?', 'Heb je last van duizeligheid of evenwichtsproblemen?'];
+function gezond() {
+  const a = VR.map(() => null);
+  toon(`<div class="pag"><h2>Even checken of je veilig kunt starten</h2><div class="scroll kaart">${VR.map((q, i) => `<div class="vraag"><span>${q}</span><button data-i="${i}" data-w="1">Ja</button><button data-i="${i}" data-w="0">Nee</button></div>`).join('')}</div><button class="pri" id="v" disabled style="opacity:.45">Beantwoord alle vragen</button></div>`);
+  klik({ '[data-i]': e => { a[+e.dataset.i] = e.dataset.w === '1'; document.querySelectorAll(`[data-i="${e.dataset.i}"]`).forEach(b => b.classList.toggle('aan', b === e)); if (!a.includes(null)) { const v = $('#v'); v.disabled = false; v.style.opacity = 1; v.textContent = 'Verder'; } },
+    '#v': () => { D.gezond = a; D.ok = !a.includes(true); bewaar(); if (D.ok) return veilig();
+      toon(`<div class="midden"><h1>Overleg eerst even</h1><p>Je antwoordde ja op minstens één vraag. Laat je huisarts of kinesist deze oefeningen bekijken voor je begint. Onder Oefeningen kun je ze allemaal tonen.</p><button class="pri groot" id="a">Ik heb overlegd en mag starten</button><button id="b">Ik overleg eerst</button></div>`);
+      klik({ '#a': () => { D.ok = true; D.alarm = false; bewaar(); veilig(); }, '#b': veilig }); } });
+}
+function veilig() {
+  toon(`<div class="midden"><h1>Wanneer stop je meteen?</h1><div class="kaart"><p><b>Bel 112</b> bij pijn op de borst, flauwvallen of plotse benauwdheid.</p><p style="margin-top:.6em"><b>Stop en bel je huisarts</b> bij pijn die uitstraalt of gevoelloosheid in een been.</p></div><p>Spieren mogen werken en licht trekken. Scherpe pijn is nooit de bedoeling.</p><button class="pri groot" id="v">Begrepen</button></div>`);
+  klik({ '#v': () => { if (!D.start && !D.doel) doelForm(true); else { D.start = true; bewaar(); home(); } } });
+}
+/* ---------- spaardoel ---------- */
+function doelForm(eerste, wijzig) {
+  let f = wijzig ? D.doel.foto : ''; const d = wijzig ? D.doel : null;
+  toon(`<div class="pag"><h1>${wijzig ? 'Spaardoel aanpassen' : 'Waar spaar je voor?'}</h1><div class="scroll pag"><label>Naam <input type="text" id="n" maxlength="40" placeholder="Weekendje weg" value="${esc(d ? d.naam : '')}"></label><label>Bedrag in euro <input type="number" id="b" inputmode="decimal" min="5" max="99999" placeholder="250" value="${d ? d.bedrag : ''}"></label><div id="ft">${foto({ foto: f }, 'style="height:22vh"').replace('class="foto"', 'class="foto" data-f')}</div><input type="file" id="ff" accept="image/*" hidden><button id="kf">Kies een foto</button><p id="err" role="alert" style="color:var(--rood);font-weight:700"></p></div><button class="pri" id="v">Bewaren</button>${eerste ? '<button id="l">Later kiezen</button>' : wijzig ? '<button id="t">Terug</button>' : ''}</div>`);
+  const zet = () => { const e = $('#ft'); e.innerHTML = f ? `<div class="foto" style="height:24vh;background-image:url('${esc(f)}')"></div>` : `<div class="foto" style="height:24vh">${STANDAARDFOTO}</div>`; }; zet();
+  $('#ff').onchange = async e => { const x = e.target.files[0]; if (!x) return; try { f = await klein(x); zet(); } catch (_) { $('#err').textContent = 'Deze foto lukt niet. Kies een andere.'; } };
+  const door = () => { D.start = true; bewaar(); home(); };
+  klik({ '#kf': () => $('#ff').click(), '#l': door, '#t': instel, '#v': () => {
+    const n = $('#n').value.trim(), b = Math.round(parseFloat($('#b').value.replace(',', '.')) * 100) / 100; if (!n) return $('#err').textContent = 'Geef je doel een naam.'; if (!(b >= 5 && b <= 99999)) return $('#err').textContent = 'Vul een bedrag in vanaf 5 euro.';
+    const oud = JSON.stringify(D); if (wijzig) Object.assign(D.doel, { naam: n, bedrag: b, foto: f }); else { D.doel = { naam: n, bedrag: b, foto: f, saldo: D.pot, sinds: vandaag() }; D.pot = 0; } D.start = true;
+    if (!bewaar()) { D = JSON.parse(oud); $('#err').textContent = 'De foto is te groot om te bewaren. Kies een andere.'; return; } home(); } });
+}
+function klein(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { const k = Math.min(1, 1000 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .8)); }; i.onerror = no; i.src = u; }); }
+
+/* ---------- sessie ---------- */
+let S = null;
+function klaarleggen(t) {
+  const s = maakSessie(t), m = spullen(s); const T_ = { stoel: 'Stevige stoel', gewicht: 'Gewichten van 3 kg', elastiek: 'Elastiek', foamroller: 'Foamroller' };
+  const muur = s.steps.some(x => x.ex === 'tandem' || x.ex === 'kuit' || x.ex === 'hielen');
+  toon(`<div class="pag"><h1>Leg dit klaar</h1><div class="mat"><div class="kaart">${IC.mat}Mat</div>${m.map(k => `<div class="kaart">${IC[k]}${T_[k]}</div>`).join('')}</div><p class="s">${m.includes('stoel') ? 'Zet de stoel met de leuning tegen de muur. ' : ''}${muur ? 'Kies een plek naast een vrije muur. ' : ''}Zet de iPad rechtop naast je mat en zet het geluid aan.</p><div class="rij"><button id="t">Terug</button><button class="pri groot" id="v" style="flex:2">Alles ligt klaar</button></div></div>`);
+  zeg('Leg klaar: een mat' + (m.length ? ', ' + m.map(k => ({ stoel: 'een stevige stoel', gewicht: 'je gewichten', elastiek: 'je elastiek', foamroller: 'je foamroller' }[k])).join(' en ') : '') + '.');
+  klik({ '#t': home, '#v': () => { S = s; D.live = s; geluidAan(); schermAan(); zeg('We beginnen met de opwarming.'); stap(true); } });
+}
+function hervat() { S = D.live; schermAan(); stap(); }
+function stap(eerst) { S.scherm = null; if (S.i >= S.steps.length) return einde(); D.live = { type: S.type, steps: S.steps, lv: S.lv, i: S.i, hard: S.hard, pijn: S.pijn, d: S.d }; bewaar(); voor(false, eerst); }
+const stippen = () => { let u = '', p = null; S.steps.forEach((s, i) => { u += `<i class="${i < S.i ? 'k' : i === S.i ? 'n' : ''}" ${p && p !== s.k ? 'style="margin-left:12px"' : ''}></i>`; p = s.k; }); return u; };
+const kopje = () => `<div class="top"><b class="s">${{ warm: 'Opwarming', work: 'Oefeningen', stretch: 'Stretchen' }[S.steps[S.i].k]}</b><div class="stip">${stippen()}</div><button id="x">Stop</button></div>`;
+const merk = (r, set) => `<div class="merk">${r.kant ? `<span class="g">${r.kant}</span>` : ''}${r.badge ? `<span>${r.badge}</span>` : ''}${r.o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div>`;
+/* voorbereiding = rust + voordoen */
+function voor(nieuw, eerst) {
+  const st = S.steps[S.i], r = los(st, S.lv), id = st.ex + (S.lv[st.ex] ?? ''), her = st.set === 1 && !nieuw, onbekend = !D.gezien[id] && !her, vorig = S.steps[S.i - 1], rust = vorig && vorig.k === 'work' && !nieuw;
+  S.r = r; S.fase = 'voor'; S.t = 0; S.duur = nieuw ? 20 : prepTijd(st, S.i, S.steps); S.wacht = onbekend || nieuw; S.pauze = false; S.piep = 9; S.laatste = -1;
+  toon(`<div class="ses">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="voet"><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p>${r.o.feel ? `<p class="s">Je voelt dit in: ${r.o.feel}.</p>` : ''}</div></div><div class="kant"><div class="info"><div class="klok"><span id="kt">${rust ? 'Rust' : 'Maak je klaar'}</span><b class="num" id="tijd"></b></div>
+  <div>${st.k === 'work' ? `<span class="s">${st.alt ? 'In de plaats' : r.o.groep}, reeks ${st.set + 1} van 2</span>` : ''}<h2>${r.naam}</h2></div><ol class="st">${r.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>
+  <button class="pri" id="go">Ik ben klaar, start</button><div class="twee"><button id="uitleg">Uitleg horen</button><button id="pz">Pauze</button>${st.k === 'work' ? '<button id="tm">Te moeilijk</button><button class="pijn" id="pn">Dit doet pijn</button>' : ''}</div></div></div>`);
+  S.F = fig($('#f'), r.v, { w: r.w, m: r.m }); S.scherm = 'voor';
+  const kort = st.k !== 'work'; S.tekst = `${r.naam}. ${r.kant ? r.kant + '. ' : ''}${r.w ? r.badge + '. ' : ''}${r.stap.join(' ')}${kort ? '' : ' Vaak fout: ' + r.fout}`;
+  const spreek = () => { D.gezien[id] = (D.gezien[id] || 0) + 1; zeg((eerst ? 'We beginnen met de opwarming. ' : nieuw ? 'Hier is een andere versie. ' : rust ? 'Rust even. Straks: ' : '') + S.tekst); };
+  if (her) zeg(r.kant ? `Rust even. Straks de andere kant: ${r.kant}.` : 'Rust even. Straks nog een reeks.'); else spreek();
+  klik({ '#go': werk, '#uitleg': () => zeg(S.tekst), '#pz': pauze, '#x': stopVraag, '#tm': teMoeilijk, '#pn': pijn });
+}
+function werk() {
+  const st = S.steps[S.i], r = S.r; S.fase = 'werk'; S.t = 0; S.duur = r.duur; S.pauze = false; S.piep = 9; S.laatste = -1; S.half = false; S.cue = '';
+  toon(`<div class="ses werk">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="cue" id="cue"></div></div><div class="kant"><div class="info" style="justify-content:center"><h2 style="text-align:center">${r.naam}</h2><div class="kl"><div class="tijd num" id="tijd"></div><div class="tel num" id="tel"></div></div><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p></div>
+  <button class="pri groot" id="pz">Pauze</button><div class="twee"><button id="tm">Te moeilijk</button><button class="pijn" id="pn">Dit doet pijn</button></div></div></div>`);
+  S.F = fig($('#f'), r.v, { w: r.w, m: r.m }); S.scherm = 'werk'; gong(); if (st.k === 'work') zeg('Start.'); schermAan();
+  klik({ '#pz': pauze, '#x': stopVraag, '#tm': teMoeilijk, '#pn': pijn });
+}
+function tik(dt) {
+  const r = S.r, fr = r.v.fr; if (S.pauze) return; S.t += dt;
+  const rest = Math.max(0, S.duur - S.t), sec = Math.ceil(rest);
+  if (S.fase === 'voor') {
+    S.F.teken(S.t); const a = fr[S.F.i].st; if (a !== S.laatste) { S.laatste = a; document.querySelectorAll('ol.st li').forEach((e, i) => e.classList.toggle('nu', i === a)); }
+    const w = S.wacht && rest <= 0, e = $('#tijd'); if (e.textContent !== (w ? '' : sec + '')) { e.textContent = w ? '' : sec; if (w) $('#kt').textContent = 'Tik op start als je klaar bent'; }
+    if (!S.wacht && sec <= 3 && sec > 0 && sec < S.piep) { S.piep = sec; piep(440, .12); }
+    if (rest <= 0 && !S.wacht) werk(); return;
+  }
+  let t = S.t; if (r.hou) { const f0 = fr[0].d + fr[0].hold; t = Math.min(S.t + f0 - .8, f0 + fr[1].d + .3); }
+  S.F.teken(t); const c = fr[S.F.i].cue; if (c !== S.cue) { S.cue = c; $('#cue').textContent = c; if (S.t < Math.max(r.cyc * 2, 7) && (S.t > 1.2 || r.hou)) zeg(c, true); }
+  const e = $('#tijd'); if (e.textContent !== sec + '') e.textContent = sec;
+  const tel = r.reps ? `${Math.min(r.reps, Math.floor(S.t / r.cyc) + 1)} van ${r.reps}` : r.hou ? 'Adem rustig door' : ''; if ($('#tel').textContent !== tel) { $('#tel').textContent = tel; if (r.reps && Math.floor(S.t / r.cyc) + 1 === r.reps) zeg('Nog één keer.', true); }
+  if (!S.half && S.t > S.duur / 2 && S.duur > 20) { S.half = true; if (r.hou) zeg('Halverwege. Blijf ademen.'); }
+  if (sec <= 3 && sec > 0 && sec < S.piep) { S.piep = sec; piep(440, .12); }
+  if (rest <= 0) { klaar(); S.i++; stap(); }
+}
+function pauze() { S.pauze = true; stil(); piep(330, .2); const o = vraag('<h1>Pauze</h1><p>Neem je tijd. Drink gerust een slok water.</p>', [['Ga verder', 'pri groot', () => { S.pauze = false; geluidAan(); schermAan(); }]]); return o; }
+function stopVraag() { S.pauze = true; stil(); vraag('<h2>Wil je stoppen?</h2><p>Vandaag kun je nog verdergaan waar je gebleven was.</p>', [['Verder oefenen', 'pri groot', () => { S.pauze = false; }], ['Stoppen', '', home]]); }
+function teMoeilijk() {
+  const st = S.steps[S.i], z = st.k === 'work' && !st.alt ? lichter(st.ex, S.lv[st.ex]) : null;
+  if (z == null) { S.pauze = true; vraag('<h2>Dit is al de makkelijkste versie</h2><p>Beweeg kleiner en trager, of sla deze over. Je sessie telt gewoon volledig mee.</p>', [['Ik probeer het rustig', 'pri', () => { S.pauze = false; }], ['Sla over', '', () => { S.steps = S.steps.filter((x, i) => !(i > S.i && x.ex === st.ex && x.k === st.k)); S.i++; stap(); }]]); return; }
+  S.lv[st.ex] = z; S.hard[st.ex] = 1; D.live && (D.live.lv = S.lv, D.live.hard = S.hard); bewaar(); voor(true);
+}
+function pijn() {
+  S.pauze = true; stil(); const st = S.steps[S.i];
+  const kies = z => () => { const orig = st.alt || (st.k === 'work' ? st.ex : null), gebruikt = S.steps.filter(x => x.alt).map(x => x.ex).concat(st.ex), a = VERVANG[z].find(x => !gebruikt.includes(x)) || VERVANG[z].find(x => x !== st.ex);
+    if (orig) S.pijn[orig] = z; S.steps.forEach((x, i) => { if (i >= S.i && x.k === st.k && x.ex === st.ex && (x.alt || null) === (st.alt || null)) S.steps[i] = { k: 'work', ex: a, alt: orig || st.ex, set: x.set || 0 }; });
+    S.steps = S.steps.filter((x, i) => !(i > S.i && st.k !== 'work' && x.ex === a && x.alt === st.ex)); D.live.steps = S.steps; D.live.pijn = S.pijn; bewaar();
+    const n = los(S.steps[S.i], S.lv).naam; zeg('Goed dat je stopt. We doen iets anders.'); vraag(`<h2>Goed dat je stopt</h2><p>Probeer in de plaats: <b>${n}</b>. Doet dat ook pijn, sla het dan over. Je sessie telt volledig mee.</p>`, [['Toon de andere oefening', 'pri groot', () => voor(true)], ['Sla over', '', () => { const e = S.steps[S.i].ex; S.steps = S.steps.filter((x, i) => !(i > S.i && x.ex === e && x.alt)); S.i++; stap(); }]]); };
+  vraag('<h2>Stop met deze oefening. Waar doet het pijn?</h2>', [['Rug of nek', '', kies('rug')], ['Heup, knie of voet', '', kies('been')], ['Schouder, arm of pols', '', kies('arm')], ['Ergens anders', '', kies('anders')], ['Borst, uitstralend of gevoelloos been, of flauw', 'pijn', alarm], ['Toch geen pijn, ga verder', '', () => { S.pauze = false; }]]);
+}
+function alarm() {
+  D.ok = false; D.alarm = true; D.live = null; S = null; schermUit(); bewaar(); zeg('Stop met oefenen en zoek hulp.');
+  toon(`<div class="midden"><h1 style="color:var(--rood)">Stop en zoek hulp</h1><div class="kaart"><p><b>Bel 112</b> bij pijn op de borst, benauwdheid of als je flauwvalt of bijna flauwvalt.</p><p style="margin-top:.6em"><b>Bel ook 112</b> bij krachtverlies in je benen, gevoelloosheid rond je zitvlak of als plassen plots niet lukt.</p><p style="margin-top:.6em"><b>Bel vandaag je huisarts</b> bij pijn die uitstraalt of gevoelloosheid in een been. Buiten de uren bel je 1733.</p></div><button id="h">Naar het startscherm</button></div>`);
+  klik({ '#h': home });
+}
+/* ---------- einde en beloning ---------- */
+function schuif(k, r) { const L = ladder(k), q = oefD(k), i = Math.max(0, L.indexOf(q.s)), n = Math.max(0, Math.min(L.length - 1, i + r)); if (L[n] !== q.s) { q.s = L[n]; q.keer = 0; } }
+function einde() {
+  const s = S, d = vandaag(); S = null; schermUit(); D.live = null;
+  const al = D.sessies.some(x => x.d === d), van = D.doel ? D.doel.saldo : D.pot; const oefn = SESSIES[s.type].oef;
+  if (!al) {
+    D.sessies.push({ d, t: s.type });
+    for (const k of oefn) { const q = oefD(k); if (s.pijn[k]) { q.pijn++; q.zone = s.pijn[k]; q.s = 0; q.keer = 0; } else if (s.hard[k]) { q.s = s.lv[k]; q.keer = 0; } else if (q.pijn < 2) { q.keer++; q.pijn = 0; } }
+    if (!D.beloond.includes(d)) { D.beloond.push(d); if (D.doel) D.doel.saldo += 5; else D.pot += 5; }
+  }
+  bewaar(); klaar(); zeg('Klaar! Mooi gewerkt. Hoe voelde deze sessie?');
+  toon(`<div class="midden"><h1>Klaar! Mooi gewerkt.</h1><p>Hoe voelde deze sessie?</p><button class="groot" data-r="licht">Te licht</button><button class="groot pri" data-r="goed">Goed</button><button class="groot" data-r="zwaar">Te zwaar</button></div>`);
+  klik({ '[data-r]': e => { const r = e.dataset.r; if (!al) { D.sessies[D.sessies.length - 1].r = r;
+    for (const k of oefn) { const q = oefD(k); if (s.pijn[k] || s.hard[k] || q.pijn >= 2) continue;
+      if (r === 'zwaar') { schuif(k, -1); q.keer = 0; } else if (q.keer >= 2 || (r === 'licht' && !(OEF[k].load && q.s === 1))) schuif(k, 1); }
+    bewaar(); } al ? home() : beloning(van); } });
+}
+function confetti(n) { let h = ''; for (let i = 0; i < n; i++) h += `<i class="conf" style="left:${Math.random() * 100}%;background:${['#F6B23C', '#0F5F5B', '#E0245E', '#3B78C4', '#fff'][i % 5]};animation-delay:${(-Math.random() * 3.4).toFixed(2)}s;animation-duration:${(2.6 + Math.random() * 2).toFixed(2)}s"></i>`; return h; }
+function beloning(van) {
+  const d = D.doel, doel = d ? d.bedrag : 0;
+  toon(`<div class="feest">${confetti(26)}<div class="kaart"><h1>5 euro erbij!</h1>${foto(d, 'id="ft"')}<h2>${d ? esc(d.naam) : 'Je spaarpot'}</h2>${d ? `<div class="balk"><i id="bk" style="width:${Math.min(100, van / doel * 100)}%"></i></div>` : ''}<div class="tel num" id="bd">${euro(van)}</div><p class="s" id="ng">${d ? 'Komt eraan...' : ''}</p><button class="pri" id="v">Verder</button></div></div>`);
+  zeg('Vijf euro erbij' + (d ? ' voor ' + d.naam : '') + '!');
+  for (let i = 0; i < 5; i++) { const m = document.createElement('div'); m.className = 'munt'; m.textContent = '€ 1'; m.style.cssText = `--x:${[-260, 190, -120, 280, 0][i]}px;--y:46vh;animation-delay:${.35 + i * .32}s`; $('.feest').append(m);
+    setTimeout(() => { const e = $('#bd'); if (!e) return; const n = van + i + 1; e.textContent = d ? `${euro(n)} van ${euro(doel)}` : euro(n); e.classList.remove('tik'); void e.offsetWidth; e.classList.add('tik'); if (d) $('#bk').style.width = Math.min(100, n / doel * 100) + '%'; piep(700 + i * 90, .18); if (i === 4) { fanfare(); $('#ng').textContent = d ? (d.saldo >= doel ? 'Doel bereikt!' : nogTxt(d)) : 'Kies een spaardoel op het startscherm.'; } }, 350 + i * 320 + 860); }
+  const door = () => d && d.saldo >= doel ? bereikt() : home(); klik({ '#v': door });
+  if (d && d.saldo >= doel) setTimeout(() => { if ($('#ng')) bereikt(); }, 4600);
+}
+function bereikt() {
+  const d = D.doel; toon(`<div class="feest" style="background:var(--geel);margin:-24px;height:calc(100% + 48px)">${confetti(70)}<div class="kaart"><h1>Je hebt het gehaald!</h1>${foto(d)}<h2>${esc(d.naam)}</h2><p>Je spaarde ${euro(d.bedrag)} bij elkaar, sessie na sessie. Tijd om te genieten.</p><button class="pri groot" id="u">Uitbetaald</button><button id="l">Later</button></div></div>`);
+  fanfare(); zeg(`Proficiat! Je hebt je doel gehaald: ${d.naam}.`);
+  klik({ '#l': home, '#u': () => { D.behaald.push({ naam: d.naam, bedrag: d.bedrag, foto: d.foto, sinds: d.sinds, op: vandaag() }); D.pot += Math.round((d.saldo - d.bedrag) * 100) / 100; D.doel = null; bewaar(); doelForm(true); } });
+}
+/* ---------- kalender ---------- */
+function kalender(o = 0) {
+  const n = nu(), m = new Date(n.getFullYear(), n.getMonth() + o, 1, 12), aant = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), leeg = (m.getDay() + 6) % 7, ok = new Set(D.sessies.map(s => s.d)), v = volgende(); let c = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map(x => `<div class="d">${x}</div>`).join('') + '<div class="leeg"></div>'.repeat(leeg);
+  for (let i = 1; i <= aant; i++) { const s = iso(new Date(m.getFullYear(), m.getMonth(), i, 12)); c += `<div class="${ok.has(s) ? 'ok' : s === v ? 'plan' : ''} ${s === vandaag() ? 'nu' : ''}" aria-label="${mooi(s)}${ok.has(s) ? ', sessie gedaan' : s === v ? ', volgende sessie' : ''}">${i}${ok.has(s) ? ' ✓' : ''}</div>`; }
+  toon(`<div class="pag"><div class="kop"><button id="p" aria-label="Vorige maand">‹</button><h2 style="text-transform:capitalize">${m.toLocaleDateString('nl-BE', { month: 'long', year: 'numeric' })}</h2><button id="q" aria-label="Volgende maand">›</button></div><div class="kal">${c}</div><p class="s">Groen: sessie gedaan. Geel: volgende sessie. In totaal ${D.sessies.length} ${D.sessies.length === 1 ? 'sessie' : 'sessies'}.</p><div class="rij"><button id="bh">Behaalde doelen (${D.behaald.length})</button><button class="pri" id="t">Terug</button></div></div>`);
+  klik({ '#p': () => kalender(o - 1), '#q': () => kalender(o + 1), '#t': home, '#bh': behaald });
+}
+function behaald() { toon(`<div class="pag"><h1>Behaalde doelen</h1><div class="scroll pag">${D.behaald.length ? D.behaald.slice().reverse().map(d => `<div class="doelrij">${foto(d)}<div><h2>${esc(d.naam)}</h2><p>${euro(d.bedrag)}, uitbetaald op ${mooi(d.op)}</p></div></div>`).join('') : '<p>Hier komen je behaalde doelen. Je eerste is onderweg.</p>'}</div><button class="pri" id="t">Terug</button></div>`); klik({ '#t': () => kalender() }); }
+/* ---------- oefeningen bekijken ---------- */
+function lijst() {
+  const a = Object.keys(OEF); toon(`<div class="pag"><div class="kop"><h1>Oefeningen</h1><button class="pri" id="t">Terug</button></div><div class="scroll"><div class="lijst">${a.map(k => `<button data-k="${k}"><div class="fig"></div><span>${OEF[k].naam}</span></button>`).join('')}</div></div></div>`);
+  document.querySelectorAll('[data-k]').forEach(e => { const v = OEF[e.dataset.k].v[1]; fig($('.fig', e), v, { t0: v.fr.length > 2 ? v.fr[0].d + v.fr[0].hold + v.fr[1].d : FIG.cyc(v.fr) - .05, still: 1 }); }); klik({ '#t': home, '[data-k]': e => bekijk(e.dataset.k, 1) });
+}
+function bekijk(k, n) {
+  const o = OEF[k], b = o.v[n], w = !!o.load && n > 0; toon(`<div class="ses"><div class="top"><button id="t">Terug</button><h2 style="flex:1">${o.naam}</h2></div><div class="pod"><div class="merk">${w ? `<span>${o.loadTxt}</span>` : ''}${o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div><div class="fig" id="f"></div><div class="cue" id="cue"></div></div><div class="kant"><div class="info"><h2>${b.naam}</h2><ol class="st">${b.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol><p class="fout"><b>Vaak fout:</b> ${b.fout}</p><p class="s">Je voelt dit in: ${o.feel}.${o.tip ? ' ' + o.tip : ''}</p></div><div class="rij">${['Makkelijker', 'Basis', 'Moeilijker'].map((x, i) => `<button data-n="${i}" class="${i === n ? 'aan' : ''}" style="font-size:var(--f4);padding:.2em">${x}</button>`).join('')}</div><button id="uitleg">Uitleg horen</button></div></div>`);
+  const v = w && b.wfr ? Object.assign({}, b, { fr: b.wfr }) : b, F = fig($('#f'), v, { loop: 1, w }), te = F.teken; let l = -1; F.teken = t => { te(t); if (F.i !== l) { l = F.i; $('#cue').textContent = v.fr[l].cue; document.querySelectorAll('ol.st li').forEach((e, i) => e.classList.toggle('nu', i === v.fr[l].st)); } };
+  klik({ '#t': () => { stil(); lijst(); }, '[data-n]': e => { stil(); bekijk(k, +e.dataset.n); }, '#uitleg': () => { geluidAan(); zeg(b.naam + '. ' + b.stap.join(' ') + ' Vaak fout: ' + b.fout); } });
+}
+/* ---------- instellingen ---------- */
+function instel() {
+  const p = Object.keys(D.oef).filter(k => D.oef[k].pijn >= 2);
+  toon(`<div class="pag"><div class="kop"><h1>Instellingen</h1><button class="pri" id="t">Terug</button></div><div class="scroll pag"><div class="rij"><button id="g" class="${D.geluid ? 'aan' : ''}">Geluid ${D.geluid ? 'aan' : 'uit'}</button><button id="s" class="${D.stem ? 'aan' : ''}">Stem ${D.stem ? 'aan' : 'uit'}</button><button id="test">Test geluid</button></div><p class="s" id="sn"></p>
+  ${D.doel ? '<button id="d">Spaardoel aanpassen</button>' : ''}<div class="rij"><button id="ex">Back-up maken</button><button id="im">Back-up terugzetten</button></div><button id="gz">Er is iets veranderd aan mijn gezondheid</button><button id="al">Wanneer stop ik meteen?</button>${p.map(k => `<button data-p="${k}">${OEF[k].naam} opnieuw proberen (overgeslagen wegens pijn)</button>`).join('')}<button id="w" class="pijn">Alles wissen</button><p class="s">Versie ${window.VERSIE}. Alles blijft op deze iPad. Nieuwe versies komen vanzelf binnen als er wifi is.</p></div></div>`);
+  klik({ '#t': home, '#g': () => { D.geluid = !D.geluid; bewaar(); instel(); }, '#s': () => { D.stem = !D.stem; stil(); bewaar(); instel(); }, '#test': () => { geluidAan(); gong(); zeg('Hallo, zo klink ik tijdens je sessie.'); const v = stemKeuze(); $('#sn').textContent = v ? 'Stem: ' + v.name : 'Geen Nederlandse stem gevonden. Voeg er een toe bij Instellingen, Toegankelijkheid, Gesproken materiaal.'; },
+    '#d': () => doelForm(false, true), '#ex': exporteer, '#im': importeer, '#gz': gezond, '#al': veilig, '[data-p]': e => { Object.assign(D.oef[e.dataset.p], { pijn: 0, s: 0, keer: 0 }); bewaar(); instel(); },
+    '#w': () => vraag('<h2>Alles wissen?</h2><p>Je sessies, spaardoel en instellingen verdwijnen. Maak eerst een back-up als je ze wilt bewaren.</p>', [['Niet wissen', 'pri', null], ['Ja, alles wissen', 'pijn', () => { D = LEEG(); bewaar(); home(); }]]) });
+}
+async function exporteer() {
+  const n = `veerkracht-backup-${vandaag()}.json`, b = new Blob([JSON.stringify(Object.assign({ app: 'veerkracht' }, D))], { type: 'application/json' });
+  try { const f = new File([b], n, { type: 'application/json' }); if (/iPad|iPhone|Macintosh/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.append(a); a.click(); a.remove();
+}
+function geldig(j) {
+  const o = x => x && typeof x === 'object' && !Array.isArray(x), num = x => typeof x === 'number' && isFinite(x) && x >= 0, dat = x => /^\d{4}-\d\d-\d\d$/.test(x), ft = x => !x || /^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/.test(x);
+  if (!o(j) || j.app !== 'veerkracht' || !Array.isArray(j.sessies) || !j.sessies.every(s => o(s) && dat(s.d) && 'ABC'.includes(s.t))) return null;
+  if (!Array.isArray(j.beloond) || !j.beloond.every(dat) || !Array.isArray(j.behaald) || !j.behaald.every(d => o(d) && num(d.bedrag) && dat(d.op) && ft(d.foto)) || !num(j.pot)) return null;
+  if (j.doel && !(num(j.doel.bedrag) && j.doel.bedrag >= 5 && num(j.doel.saldo) && ft(j.doel.foto))) return null;
+  const q = {}; for (const k in j.oef || {}) if (OEF[k] && ladder(k).includes(j.oef[k].s)) q[k] = { s: j.oef[k].s, keer: +j.oef[k].keer || 0, pijn: +j.oef[k].pijn || 0, zone: VERVANG[j.oef[k].zone] ? j.oef[k].zone : '' };
+  const r = LEEG(); for (const k in r) if (k in j) r[k] = j[k]; r.alarm = !!j.alarm; r.oef = q; r.live = null; r.gezien = o(j.gezien) ? j.gezien : {}; r.ok = j.ok === true; return r;
+}
+function importeer() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.id = 'impf'; i.hidden = true; document.body.append(i);
+  i.onchange = async () => { let r = null; try { r = geldig(JSON.parse(await i.files[0].text())); } catch (e) { } i.remove(); if (!r) return vraag('<h2>Dit is geen back-up van Veerkracht</h2><p>Kies het bestand dat begint met veerkracht-backup.</p>', [['Oké', 'pri', null]]);
+    vraag(`<h2>Back-up terugzetten?</h2><p>${r.sessies.length} sessies. Dit vervangt wat nu op deze iPad staat.</p>`, [['Terugzetten', 'pri', () => { const oud = D; D = r; if (!bewaar()) { D = oud; bewaar(); return vraag('<h2>Terugzetten is niet gelukt</h2><p>Er is te weinig opslagruimte. Je huidige gegevens zijn ongewijzigd.</p>', [['Oké', 'pri', null]]); } home(); }], ['Annuleren', '', null]]); }; i.click();
+}
+/* ---------- start ---------- */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (S && S.scherm && !S.pauze) pauze(); } else { if (wilAan) schermAan(); if (AC && AC.state !== 'running') AC.resume().catch(() => { }); if (!S && $('.home')) home(); }
+});
+document.addEventListener('gesturestart', e => e.preventDefault());
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { }; } catch (e) { }
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => { }); } catch (e) { }
+/* ---------- automatisch bijwerken: nooit tijdens een sessie of terwijl ze iets invult ---------- */
+let nieuweVersie = false;
+const rustig = () => !S && !!$('.home') && !$('.over');
+function ververs() { if (nieuweVersie && rustig()) location.reload(); }
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  let had = !!navigator.serviceWorker.controller, reg;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; r.update().catch(() => { }); }).catch(() => { });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { nieuweVersie = true; ververs(); } had = true; });
+  const kijk = () => { if (reg && navigator.onLine) reg.update().catch(() => { }); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kijk(); }); window.addEventListener('online', kijk); setInterval(kijk, 15 * 6e4);
+}
+home(); requestAnimationFrame(t => { vorige = t; lus(t); });
+</script></body></html>
