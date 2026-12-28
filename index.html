@@ -38,7 +38,8 @@ label{display:block;font-weight:700}input[type=text],input[type=number]{font:inh
 .top{grid-column:1/-1;display:flex;gap:var(--g);align-items:center}.stip{flex:1;display:flex;gap:5px}.stip i{flex:1;height:12px;border-radius:9px;background:#D3DACB}.stip i.k{background:var(--pri)}.stip i.n{background:var(--geel)}
 .top button{min-height:56px;font-size:var(--f4);padding:.2em 1em}
 .pod{background:var(--stage);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}.pod .fig{flex:1;min-height:0}
-.cue{background:var(--ink);color:#fff;font-size:var(--f1);font-weight:800;text-align:center;padding:.22em .4em;line-height:1.1;min-height:1.55em}
+.delen{flex:1;display:grid;grid-template-columns:5fr 8fr 4fr;gap:var(--g)}.delen b{display:block;font-size:var(--f4);color:var(--soft);font-weight:600;margin-bottom:6px;white-space:nowrap}.delen .nu b{color:var(--ink);font-weight:800}.reus{font-size:clamp(46px,10vmin,100px)}
+.cue{text-wrap:balance;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:clamp(30px,5.4vmin,54px);font-weight:800;text-align:center;padding:.22em .4em;line-height:1.1;min-height:1.55em}
 .merk{display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 0}.merk:empty{padding:0}.voet{background:#fff;padding:.45em .6em;display:flex;flex-direction:column;gap:.15em}.merk span{background:var(--ink);color:#fff;font-weight:700;border-radius:99px;padding:.2em .8em;font-size:var(--f3)}.merk .g{background:var(--geel);color:var(--ink)}
 .kant{display:flex;flex-direction:column;gap:var(--g);min-height:0}
 .kant .info{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--g)*.7)}
@@ -46,7 +47,7 @@ label{display:block;font-weight:700}input[type=text],input[type=number]{font:inh
 .tel{font-size:var(--f2);font-weight:700;text-align:center}
 .klok{display:flex;align-items:center;justify-content:space-between;background:var(--geel2);border-radius:var(--r);padding:.15em .7em;font-weight:700}.klok b{font-size:var(--f1)}
 ol.st{list-style:none;padding:0;display:flex;flex-direction:column;gap:.35em}ol.st li{display:flex;gap:.55em;align-items:center;padding:.22em .5em;border-radius:calc(var(--r)*.6);background:#fff;border:3px solid transparent;font-weight:600;line-height:1.16}
-ol.st b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:#E3E8DC;display:grid;place-items:center}ol.st li.nu{border-color:var(--pri);background:#DDF0EC}ol.st li.nu b{background:var(--pri);color:#fff}
+ol.st b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center}
 .fout{font-size:var(--f4);border-left:6px solid var(--rood);padding:.1em 0 .1em .7em}
 .ses:not(.werk) .kant button{min-height:62px}.twee{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.twee button{font-size:var(--f4)}
 .over{position:fixed;inset:0;background:rgba(43,27,51,.72);display:grid;place-items:center;padding:var(--g);z-index:20}.over>div{background:var(--bg);border-radius:var(--r);padding:calc(var(--g)*1.6);width:min(820px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:var(--g)}
@@ -64,7 +65,7 @@ ol.st b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:#E3E8DC;
 @media(orientation:portrait){.home{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}.ses{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.kant .info{overflow:visible}.tijd{font-size:clamp(100px,19vmin,190px)}.werk .kl{display:grid;grid-template-columns:1fr 1fr;align-items:center}}
 @media(max-width:700px){.vraag{grid-template-columns:1fr 1fr}.vraag span{grid-column:1/-1}.kop h1{font-size:32px}.nav button{padding:.2em;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
-</style></head><body><script>window.VERSIE="28-12-2026 2ef0";/*bouw-2ef00217*/</script><main id="app"></main>
+</style></head><body><script>window.VERSIE="28-12-2026 0b81";/*bouw-0b815ae6*/</script><main id="app"></main>
 <script>/* stille video om het scherm aan te houden op oudere iPads: NoSleep.js, Rich Tibbett, MIT-licentie */window.STILVIDEO="data:video/mp4;base64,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";</script>
 <script>/* Getekende figuur: vaste ledemaatlengtes, houdingen via hand-/voetdoelen (IK) of hoeken. y = omhoog, vloer = 0 */
 const FIG = (() => {
@@ -232,7 +233,7 @@ const OEF = {
 /* ================= SESSIE A ================= */
 squat: { naam: 'Squat naar stoel', groep: 'Benen', mat: ['stoel'], load: 'gewicht', loadTxt: '1 gewicht tegen je borst', feel: 'bovenbenen en billen', tip: 'Zet de stoel met de leuning tegen de muur.',
   v: [
-  { naam: 'Rustig opstaan uit de stoel', tr: ['h', 2, 0], props: [stoel(172, -1)], fr: [
+  { kort: 'Ga traag zitten, dan kom recht', naam: 'Rustig opstaan uit de stoel', tr: ['h', 2, 0], props: [stoel(172, -1)], fr: [
       f(st({ aN: T(322, 160, -1), aF: T(322, 160, -1) }), 2, .8, 'Kom recht', 2),
       f({ h: [222, 90], t: 62, hd: 80, aN: T(292, 104, -1), aF: T(292, 104, -1) }, 2.6, .2, 'Ga zitten', 0),
       f({ h: [218, 88], t: 88, aN: T(288, 104, -1), aF: T(288, 104, -1) }, .6, .8, 'Even zitten', 1)],
@@ -265,15 +266,15 @@ roeien: { naam: 'Roeien met steun', groep: 'Bovenlichaam', mat: ['stoel'], load:
 
 birddog: { naam: 'Bird dog', groep: 'Rug en core', mat: [], feel: 'onderrug, billen en buik',
   v: [
-  { naam: 'Eén been naar achter schuiven', tr: ['anN', 0, 1], props: [mat(110, 300)], fr: [
+  { kort: 'Schuif naar achter, dan wissel', naam: 'Eén been naar achter schuiven', tr: ['anN', 0, 1], props: [mat(110, 300)], fr: [
       f(vier(), 1.5, .5, 'Terug', 2), f(vier({ lN: T(100, 14, 1), fN: 200 }), 1.8, .8, 'Schuif naar achter', 1),
       f(vier(), 1.5, .5, 'Terug', 2), f(vier({ lF: T(100, 14, 1), fF: 200 }), 1.8, .8, 'Ander been', 1)],
     stap: ['Steun op handen en knieën, rug recht.', 'Schuif één been over de mat naar achter.', 'Schuif terug en wissel van been.'], fout: 'Je onderrug zakt door. Trek je navel licht in.' },
-  { naam: 'Arm en been strekken', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
+  { kort: 'Strek en hou, dan wissel', naam: 'Arm en been strekken', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
       f(vier(), 1.5, .4, 'Terug', 2), f(vier({ aN: T(424, 116, -1), lF: T(78, 108, 1), fF: 268 }), 1.8, 1.2, 'Strek en hou', 1),
       f(vier(), 1.5, .4, 'Terug', 2), f(vier({ aF: T(424, 116, -1), lN: T(78, 108, 1), fN: 268 }), 1.8, 1.2, 'Andere kant', 1)],
     stap: ['Steun op handen en knieën, rug recht.', 'Strek één arm en het andere been.', 'Kom terug en wissel van kant.'], fout: 'Je heup draait open. Hou je heupen recht naar de vloer.' },
-  { naam: 'Strekken en elleboog naar knie', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
+  { kort: 'Strek, dan elleboog naar knie', naam: 'Strekken en elleboog naar knie', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
       f(vier({ aN: T(296, 52, 1), lF: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier({ aN: T(424, 116, 1), lF: T(78, 108, 1), fF: 268 }), 1.8, 1, 'Strek en hou', 1),
       f(vier({ aN: T(296, 52, 1), lF: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier(), 1, .2, 'Zet neer', 0),
       f(vier({ aF: T(296, 52, 1), lN: T(206, 44, 1), c: 10 }), 1.6, .4, 'Andere kant', 2), f(vier({ aF: T(424, 116, 1), lN: T(78, 108, 1), fN: 268 }), 1.8, 1, 'Strek en hou', 1),
@@ -282,13 +283,13 @@ birddog: { naam: 'Bird dog', groep: 'Rug en core', mat: [], feel: 'onderrug, bil
 
 eenbeen: { naam: 'Staan op één been', groep: 'Evenwicht', mat: ['stoel'], hou: 1, kant: BEEN, kantTxt: 'optillen', feel: 'enkel, bil en buik', tip: 'Blijf vlak naast de stoel staan.',
   v: [
-  { naam: 'Tenen blijven op de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
+  { kort: 'Hiel omhoog en hou vast', naam: 'Tenen blijven op de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
       f(st({ aF: T(338, 177, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 177, -1), lN: T(284, 28, 1), fN: -55 }), 1.5, 5, 'Hou vast', 1)],
     stap: ['Sta naast de stoel, één hand op de leuning.', 'Til je hiel op, je tenen blijven op de grond.', 'Kijk recht vooruit en hou vast.'], fout: 'Je kijkt naar je voeten. Kies een punt recht voor je.' },
-  { naam: 'Eén voet van de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
+  { kort: 'Voet los en hou vast', naam: 'Eén voet van de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
       f(st({ aF: T(338, 177, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 177, -1), lN: T(292, 56, 1), fN: -25 }), 1.5, 5, 'Hou vast', 1)],
     stap: ['Sta naast de stoel, één hand op de leuning.', 'Til één voet van de grond.', 'Kijk recht vooruit en hou vast.'], fout: 'Je leunt zwaar op de stoel. Raak hem alleen licht aan.' },
-  { naam: 'Knie hoog, hand los boven de stoel', props: [stoel(338, -1)], tr: ['knN', 0, 1], fr: [
+  { kort: 'Knie hoog en hou vast', naam: 'Knie hoog, hand los boven de stoel', props: [stoel(338, -1)], tr: ['knN', 0, 1], fr: [
       f(st({ aF: T(338, 196, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 196, -1), lN: T(366, 88, 1), fN: -10 }), 1.8, 5, 'Hou vast', 1)],
     stap: ['Sta naast de stoel, je hand net boven de leuning.', 'Til je knie tot heuphoogte.', 'Hou vast en grijp de stoel als je wankelt.'], fout: 'Je hangt achterover. Maak je lang en blijf recht.' }] },
 
@@ -312,7 +313,7 @@ brug: { naam: 'Heupbrug', groep: 'Benen en billen', mat: [], load: 'elastiek', l
   { naam: 'Heupbrug', tr: ['h', 0, 1], band: 'knie', props: [mat(130, 300)], fr: [
       f(rug(), 2, .5, 'Zak traag', 2), f(rug({ h: [286, 73], t: 212 }), 1.8, 1, 'Til en knijp', 1)],
     stap: ['Lig op je rug, voeten plat, knieën gebogen.', 'Til je heupen tot je lijf een rechte lijn is.', 'Knijp je billen samen en zak traag terug.'], fout: 'Je trekt je rug hol. Stop bij de rechte lijn.' },
-  { naam: 'Heupbrug met voetje lichten', tr: ['anN', 1, 2], band: 'knie', props: [mat(130, 300)], fr: [
+  { kort: 'Heupen hoog, voeten om de beurt los', naam: 'Heupbrug met voetje lichten', tr: ['anN', 1, 2], band: 'knie', props: [mat(130, 300)], fr: [
       f(rug(), 2, .5, 'Zak traag', 2), f(rug({ h: [286, 73], t: 212 }), 1.6, .5, 'Til je heupen', 0),
       f(rug({ h: [286, 73], t: 212, lN: T(368, 40, 1) }), .8, .7, 'Rechtervoet los', 1), f(rug({ h: [286, 73], t: 212 }), .8, .3, 'Zet neer', 1),
       f(rug({ h: [286, 73], t: 212, lF: T(368, 40, 1) }), .8, .7, 'Linkervoet los', 1), f(rug({ h: [286, 73], t: 212 }), .8, .3, 'Zet neer', 1)],
@@ -335,15 +336,15 @@ bandroei: { naam: 'Zittend roeien', groep: 'Bovenlichaam', mat: [], load: 'elast
 
 deadbug: { naam: 'Dead bug', groep: 'Rug en core', mat: [], feel: 'diepe buikspieren',
   v: (() => { const d = o => rug(Object.assign({ lN: T(376, 102, 1), lF: T(376, 102, 1), aN: A(90, 90), aF: A(90, 90), fN: 60, fF: 60 }, o)); return [
-  { naam: 'Tenen tikken', tr: ['anN', 0, 1], props: [mat(130, 320)], fr: [
+  { kort: 'Tik de mat, dan wissel', naam: 'Tenen tikken', tr: ['anN', 0, 1], props: [mat(130, 320)], fr: [
       f(d({ aN: A(-6, 0), aF: A(-6, 0) }), 1.5, .3, 'Terug', 2), f(d({ aN: A(-6, 0), aF: A(-6, 0), lN: T(388, 18, 1), fN: 20 }), 1.8, .3, 'Tik de mat', 1),
       f(d({ aN: A(-6, 0), aF: A(-6, 0) }), 1.5, .3, 'Terug', 2), f(d({ aN: A(-6, 0), aF: A(-6, 0), lF: T(388, 18, 1), fF: 20 }), 1.8, .3, 'Ander been', 1)],
     stap: ['Lig op je rug, knieën boven je heupen.', 'Tik traag met één voet op de mat.', 'Breng je been terug en wissel.'], fout: 'Je onderrug komt los. Duw hem zacht in de mat.' },
-  { naam: 'Arm en been laten zakken', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 360)], fr: [
+  { kort: 'Laat zakken, dan wissel', naam: 'Arm en been laten zakken', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 360)], fr: [
       f(d(), 1.6, .3, 'Terug', 2), f(d({ lN: T(392, 18, 1), fN: 20, aF: A(162, 162) }), 2, .5, 'Laat zakken', 1),
       f(d(), 1.6, .3, 'Terug', 2), f(d({ lF: T(392, 18, 1), fF: 20, aN: A(162, 162) }), 2, .5, 'Andere kant', 1)],
     stap: ['Lig op je rug, armen en knieën omhoog.', 'Laat één arm en het andere been zakken.', 'Kom terug en wissel van kant.'], fout: 'Je onderrug komt los. Duw hem zacht in de mat.' },
-  { naam: 'Dead bug met gestrekt been', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 390)], fr: [
+  { kort: 'Strek je been, dan wissel', naam: 'Dead bug met gestrekt been', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 390)], fr: [
       f(d(), 1.8, .3, 'Terug', 2), f(d({ lN: T(448, 40, 1), fN: 60, aF: A(162, 162) }), 2.4, .8, 'Strek je been', 1),
       f(d(), 1.8, .3, 'Terug', 2), f(d({ lF: T(448, 40, 1), fF: 60, aN: A(162, 162) }), 2.4, .8, 'Andere kant', 1)],
     stap: ['Lig op je rug, armen en knieën omhoog.', 'Strek één been net boven de mat, met de andere arm.', 'Kom terug en wissel van kant.'], fout: 'Je onderrug komt los. Hou je been dan wat hoger.' }]; })() },
@@ -403,10 +404,10 @@ zijplank: { naam: 'Zijplank op de knieën', groep: 'Rug en core', mat: [], kant:
   { naam: 'Heup optillen en zakken', props: pr, tr: ['h', 0, 1], fr: [
       f(z(), 1.8, .6, 'Zak traag', 2), f(hoog(), 1.8, 1, 'Til je heup', 1)],
     stap: ['Lig op je zij, steun op je onderarm, knieën gebogen.', 'Til je heup van de mat.', 'Zak traag terug.'], fout: 'Je hangt in je schouder. Duw de vloer weg.' },
-  { naam: 'Zijplank vasthouden', props: pr, tr: ['h', 0, 1], fr: [
+  { kort: 'Til je heup en hou vast', naam: 'Zijplank vasthouden', props: pr, tr: ['h', 0, 1], fr: [
       f(z(), 1.8, 1.2, 'Rust even', 2), f(hoog(), 1.8, 6, 'Hou vast', 1)],
     stap: ['Lig op je zij, elleboog onder je schouder.', 'Til je heup en hou 6 tellen vast.', 'Zak, rust even en herhaal.'], fout: 'Je heup zakt weg. Hou een rechte lijn van knie tot hoofd.' },
-  { naam: 'Zijplank met been omhoog', props: pr, tr: ['anN', 1, 2], fr: [
+  { kort: 'Heup hoog, dan been omhoog', naam: 'Zijplank met been omhoog', props: pr, tr: ['anN', 1, 2], fr: [
       f(z({ lN: A(-8, -4, 1, 1), fN: 10 }), 1.8, 1, 'Zak en rust', 2), f(hoog({ lN: A(-16, -14, 1, 1), fN: 10 }), 1.8, .5, 'Til je heup', 0), f(hoog({ lN: A(10, 12, 1, 1), fN: 24 }), 1.4, 1.5, 'Been omhoog', 1), f(hoog({ lN: A(-16, -14, 1, 1), fN: 10 }), 1.4, .5, 'Been omlaag', 1)],
     stap: ['Til je heup, je bovenste been is gestrekt.', 'Til je bovenste been op en laat het zakken.', 'Zak, rust even en herhaal.'], fout: 'Je rolt achterover. Hou je heupen boven elkaar.' }]; })() },
 
@@ -430,7 +431,7 @@ katkoe: { naam: 'Kat-koe', groep: 'Mobiliteit', mat: [], feel: 'je hele rug, soe
   { naam: 'Kat-koe', props: [mat(120, 270)], tr: ['hd', 1, 0], fr: [
       f(vier({ c: -14, hd: 46 }), 2.4, .6, 'Borst vooruit', 2), f(vier({ c: 24, hd: -48 }), 2.4, .6, 'Maak je rug bol', 1)],
     stap: ['Steun op handen en knieën.', 'Maak je rug bol en laat je hoofd hangen.', 'Laat je buik zakken en kijk naar voor.'], fout: 'Je gaat te snel. Beweeg op je ademhaling.' },
-  { naam: 'Kat-koe en billen naar je hielen', props: [mat(110, 300)], tr: ['h', 2, 3], fr: [
+  { kort: 'Bol, hol, dan billen naar je hielen', naam: 'Kat-koe en billen naar je hielen', props: [mat(110, 300)], tr: ['h', 2, 3], fr: [
       f(vier(), 1.8, .2, 'Kom terug', 2), f(vier({ c: -14, hd: 46 }), 2, .5, 'Borst vooruit', 1), f(vier({ c: 24, hd: -48 }), 2.2, .5, 'Maak je rug bol', 0),
       f(vier({ h: [172, 57], t: -1, hd: -20, c: 8, aN: T(352, 8, 1), aF: T(352, 8, 1) }), 2.4, 1.2, 'Billen naar je hielen', 2)],
     stap: ['Maak je rug bol, op handen en knieën.', 'Laat je buik zakken en kijk naar voor.', 'Zak met je billen naar je hielen en kom terug.'], fout: 'Je houdt je adem in. Adem uit als je zakt.' }] },
@@ -540,16 +541,18 @@ function los(st, lv) { // stap -> alles wat het scherm nodig heeft
   return { o, v, naam: b.naam, w, hou: !!o.hou, duur: o.hou ? sec : reps * c, cyc: c, reps, kant: k ? k[st.set] + (o.kantTxt ? ' ' + o.kantTxt : '') : '', m: k && st.set === 1, stap: b.stap, fout: b.fout, badge: w ? o.loadTxt : o.load && s < 2 ? 'Zonder ' + o.load : '' };
 }
 function maakSessie(type) {
-  const lv = {}, steps = []; Object.keys(WARM).forEach(ex => steps.push({ k: 'warm', ex }));
+  const lv = {}, steps = []; Object.keys(WARM).forEach(ex => steps.push({ k: 'warm', deel: 'warm', ex }));
   const alts = [];
   for (const k of SESSIES[type].oef) { const q = oefD(k); lv[k] = q.s; let st = { k: 'work', ex: k };
     if (q.pijn >= 2) { const a = VERVANG[q.zone || 'anders'].find(x => !alts.includes(x)) || VERVANG[q.zone || 'anders'][0]; alts.push(a); st = { k: 'work', ex: a, alt: k }; }
-    for (let s = 0; s < 2; s++) steps.push(Object.assign({ set: s }, st)); }
-  SESSIES[type].stretch.forEach(([ex, kant]) => steps.push({ k: 'stretch', ex, kant }));
+    for (let s = 0; s < 2; s++) steps.push(Object.assign({ set: s, deel: 'work' }, st)); }
+  SESSIES[type].stretch.forEach(([ex, kant]) => steps.push({ k: 'stretch', deel: 'stretch', ex, kant }));
   return { type, steps, lv, i: 0, hard: {}, pijn: {}, d: vandaag() };
 }
-const prepTijd = (st, i, a) => st.k === 'warm' ? (i ? 6 : 12) : st.k === 'stretch' ? 8 : a[i - 1] && a[i - 1].k === 'warm' ? 25 : 30;
-const totaal = s => s.steps.reduce((t, st, i) => t + prepTijd(st, i, s.steps) + los(st, s.lv).duur, 0);
+const deel = st => st.deel || st.k, nieuwDeel = (a, i) => !i || deel(a[i - 1]) !== deel(a[i]);
+const DEEL = { warm: ['Opwarming', 'Eerst opwarmen', 'Rustige bewegingen om je lijf los te maken. De echte oefeningen komen hierna.', 'Start de opwarming'], work: ['Oefeningen', 'Nu de echte oefeningen', 'Je bent opgewarmd. Je doet elke oefening 2 keer, met rust ertussen.', 'Start de oefeningen'], stretch: ['Stretchen', 'Tot slot stretchen', 'Het zware werk zit erop. Rek rustig en adem door.', 'Start het stretchen'] };
+const prepTijd = (st, i, a) => st.k === 'warm' ? (i ? 6 : 12) : st.k === 'stretch' ? 8 : a[i - 1] && deel(a[i - 1]) === 'warm' ? 15 : 30;
+const totaal = s => s.steps.reduce((t, st, i) => t + (i && nieuwDeel(s.steps, i) ? 10 : 0) + prepTijd(st, i, s.steps) + los(st, s.lv).duur, 0);
 function spullen(s) { const m = []; for (const st of s.steps) { if (st.k !== 'work' || st.alt) continue; const o = OEF[st.ex], n = s.lv[st.ex], b = o.v[n === 0 ? 0 : n >= 5 ? 2 : 1]; for (const p of b.props || []) { if (p.k === 'stoel') m.push('stoel'); if (p.k === 'roller') m.push('foamroller'); } if (o.load && n >= 2) m.push(o.load); } return [...new Set(m)]; }
 
 /* ---------- plaatjes ---------- */
@@ -573,7 +576,7 @@ function home() {
   if (!D.ok) L = `<h2>Eerst even overleggen</h2><p>${D.alarm ? 'Je kreeg klachten tijdens een sessie.' : 'Je gaf een gezondheidspunt aan.'} Bespreek het eerst met je huisarts of kinesist.</p><div style="flex:1"></div><button class="pri groot" id="okk">Ik heb overlegd en mag starten</button>`;
   else if (rust) L = `<h1>Vandaag rust</h1><p>Goed gedaan. Je spieren worden sterker terwijl je rust.</p><div class="fig" id="f"></div><div class="kaart"><span class="s">Volgende sessie</span><h2>${mooi(volgende())}</h2></div>`;
   else { const s = maakSessie(t), n = SESSIES[t].oef.map(k => OEF[k].groep.split(' ')[0].toLowerCase());
-    L = `<div><span class="s">Vandaag</span><h1>Sessie ${t}</h1><p>${Math.round(totaal(s) / 60)} minuten, voor je hele lijf</p></div><div class="fig" id="f"></div><button class="pri groot" id="go">${D.live ? 'Ga verder' : 'Start'}</button>`; }
+    L = `<div><span class="s">Vandaag</span><h1>Sessie ${t}</h1><p>${Math.round(totaal(s) / 60)} minuten: opwarmen, oefenen, stretchen</p></div><div class="fig" id="f"></div><button class="pri groot" id="go">${D.live ? 'Ga verder' : 'Start'}</button>`; }
   toon(`<div class="pag"><div class="kop"><h2>Dag${D.naam ? ' ' + esc(D.naam) : ''}</h2><span class="s">${mooi(vandaag())}</span></div><div class="home"><section class="kaart van">${L}</section>
   <section class="kaart">${d ? `<div class="tussen"><h2>${esc(d.naam)}</h2></div>${foto(d)}${balk(d)}<div class="tussen num"><b>${euro(d.saldo)} van ${euro(d.bedrag)}</b><span class="s">${d.saldo >= d.bedrag ? 'Doel bereikt!' : nogTxt(d)}</span></div>${d.saldo >= d.bedrag ? '<button class="geel" id="bereikt">Bekijk je beloning</button>' : ''}` : `<h2>Waar spaar je voor?</h2>${foto()}<p>${D.pot ? `Er staat al ${euro(D.pot)} klaar.` : 'Elke sessie levert 5 euro op.'}</p><button class="geel" id="nieuw">Kies een spaardoel</button>`}</section></div>
   <div class="nav"><button id="kal">Kalender</button><button id="oef">Oefeningen</button><button id="ins">Instellingen</button></div></div>`);
@@ -620,44 +623,52 @@ function klaarleggen(t) {
   const muur = s.steps.some(x => x.ex === 'tandem' || x.ex === 'kuit' || x.ex === 'hielen');
   toon(`<div class="pag"><h1>Leg dit klaar</h1><div class="mat"><div class="kaart">${IC.mat}Mat</div>${m.map(k => `<div class="kaart">${IC[k]}${T_[k]}</div>`).join('')}</div><p class="s">${m.includes('stoel') ? 'Zet de stoel met de leuning tegen de muur. ' : ''}${muur ? 'Kies een plek naast een vrije muur. ' : ''}Zet de iPad rechtop naast je mat en zet het geluid aan.</p><div class="rij"><button id="t">Terug</button><button class="pri groot" id="v" style="flex:2">Alles ligt klaar</button></div></div>`);
   zeg('Leg klaar: een mat' + (m.length ? ', ' + m.map(k => ({ stoel: 'een stevige stoel', gewicht: 'je gewichten', elastiek: 'je elastiek', foamroller: 'je foamroller' }[k])).join(' en ') : '') + '.');
-  klik({ '#t': home, '#v': () => { S = s; D.live = s; geluidAan(); schermAan(); zeg('We beginnen met de opwarming.'); stap(true); } });
+  klik({ '#t': home, '#v': () => { S = s; D.live = s; geluidAan(); schermAan(); stap(); } });
 }
 function hervat() { S = D.live; schermAan(); stap(); }
-function stap(eerst) { S.scherm = null; if (S.i >= S.steps.length) return einde(); D.live = { type: S.type, steps: S.steps, lv: S.lv, i: S.i, hard: S.hard, pijn: S.pijn, d: S.d }; bewaar(); voor(false, eerst); }
-const stippen = () => { let u = '', p = null; S.steps.forEach((s, i) => { u += `<i class="${i < S.i ? 'k' : i === S.i ? 'n' : ''}" ${p && p !== s.k ? 'style="margin-left:12px"' : ''}></i>`; p = s.k; }); return u; };
-const kopje = () => `<div class="top"><b class="s">${{ warm: 'Opwarming', work: 'Oefeningen', stretch: 'Stretchen' }[S.steps[S.i].k]}</b><div class="stip">${stippen()}</div><button id="x">Stop</button></div>`;
+function stap(eerst) { S.scherm = null; if (S.i >= S.steps.length) return einde(); D.live = { type: S.type, steps: S.steps, lv: S.lv, i: S.i, hard: S.hard, pijn: S.pijn, d: S.d }; bewaar(); nieuwDeel(S.steps, S.i) ? deelScherm() : voor(false); }
+const kopje = () => { const n = deel(S.steps[S.i]); return `<div class="top"><div class="delen">${Object.keys(DEEL).map((k, q) => `<div class="${k === n ? 'nu' : ''}"><b>${q + 1}. ${DEEL[k][0]}</b><div class="stip">${S.steps.map((s, i) => deel(s) === k ? `<i class="${i < S.i ? 'k' : i === S.i ? 'n' : ''}"></i>` : '').join('')}</div></div>`).join('')}</div><button id="x">Stop</button></div>`; };
+function deelScherm() {
+  const k = deel(S.steps[S.i]), d = DEEL[k], n = Object.keys(DEEL).indexOf(k) + 1; S.fase = 'deel'; S.t = 0; S.duur = 10; S.wacht = n === 1; S.pauze = false; S.r = null;
+  toon(`<div class="pag">${kopje()}<div class="midden" style="flex:1;height:auto;width:100%;text-align:center"><p class="s">Deel ${n} van 3</p><h1 class="reus">${d[1]}</h1><p>${d[2]}</p><button class="pri groot" id="go">${d[3]}</button><p class="s">${n === 1 ? '&nbsp;' : 'Gaat vanzelf verder.'}</p></div></div>`);
+  S.scherm = 'deel'; zeg(`${d[1]}. ${d[2]}`); klik({ '#go': () => voor(false), '#x': stopVraag });
+}
+/* vaste, rustige instructie: eerst de beweging, dan de weg terug */
+const kern = (v, hou) => v.kort || (hou ? v.fr[1].cue : [...new Set([v.fr[1].cue, v.fr[0].cue])].join(', dan ').replace(/, dan (.)/g, (m, c) => ', dan ' + c.toLowerCase()));
 const merk = (r, set) => `<div class="merk">${r.kant ? `<span class="g">${r.kant}</span>` : ''}${r.badge ? `<span>${r.badge}</span>` : ''}${r.o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div>`;
 /* voorbereiding = rust + voordoen */
-function voor(nieuw, eerst) {
-  const st = S.steps[S.i], r = los(st, S.lv), id = st.ex + (S.lv[st.ex] ?? ''), her = st.set === 1 && !nieuw, onbekend = !D.gezien[id] && !her, vorig = S.steps[S.i - 1], rust = vorig && vorig.k === 'work' && !nieuw;
+const plaats = st => { const g = S.steps.filter(x => deel(x) === deel(st)); return `${DEEL[deel(st)][0]}, ${g.indexOf(st) + 1} van ${g.length}`; };
+function voor(nieuw) {
+  const st = S.steps[S.i], r = los(st, S.lv), id = st.ex + (S.lv[st.ex] ?? ''), her = st.set === 1 && !nieuw, onbekend = !D.gezien[id] && !her, vorig = S.steps[S.i - 1], rust = vorig && vorig.k === 'work' && deel(vorig) === deel(st) && !nieuw;
   S.r = r; S.fase = 'voor'; S.t = 0; S.duur = nieuw ? 20 : prepTijd(st, S.i, S.steps); S.wacht = onbekend || nieuw; S.pauze = false; S.piep = 9; S.laatste = -1;
   toon(`<div class="ses">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="voet"><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p>${r.o.feel ? `<p class="s">Je voelt dit in: ${r.o.feel}.</p>` : ''}</div></div><div class="kant"><div class="info"><div class="klok"><span id="kt">${rust ? 'Rust' : 'Maak je klaar'}</span><b class="num" id="tijd"></b></div>
-  <div>${st.k === 'work' ? `<span class="s">${st.alt ? 'In de plaats' : r.o.groep}, reeks ${st.set + 1} van 2</span>` : ''}<h2>${r.naam}</h2></div><ol class="st">${r.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>
+  <div><span class="s">${st.k === 'work' ? `${st.alt ? 'In de plaats' : r.o.groep}, reeks ${st.set + 1} van 2` : plaats(st)}</span><h2>${r.naam}</h2></div><ol class="st">${r.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>
   <button class="pri" id="go">Ik ben klaar, start</button><div class="twee"><button id="uitleg">Uitleg horen</button><button id="pz">Pauze</button>${st.k === 'work' ? '<button id="tm">Te moeilijk</button><button class="pijn" id="pn">Dit doet pijn</button>' : ''}</div></div></div>`);
   S.F = fig($('#f'), r.v, { w: r.w, m: r.m }); S.scherm = 'voor';
   const kort = st.k !== 'work'; S.tekst = `${r.naam}. ${r.kant ? r.kant + '. ' : ''}${r.w ? r.badge + '. ' : ''}${r.stap.join(' ')}${kort ? '' : ' Vaak fout: ' + r.fout}`;
-  const spreek = () => { D.gezien[id] = (D.gezien[id] || 0) + 1; zeg((eerst ? 'We beginnen met de opwarming. ' : nieuw ? 'Hier is een andere versie. ' : rust ? 'Rust even. Straks: ' : '') + S.tekst); };
+  const spreek = () => { D.gezien[id] = (D.gezien[id] || 0) + 1; zeg((nieuw ? 'Hier is een andere versie. ' : rust ? 'Rust even. Straks: ' : '') + S.tekst); };
   if (her) zeg(r.kant ? `Rust even. Straks de andere kant: ${r.kant}.` : 'Rust even. Straks nog een reeks.'); else spreek();
   klik({ '#go': werk, '#uitleg': () => zeg(S.tekst), '#pz': pauze, '#x': stopVraag, '#tm': teMoeilijk, '#pn': pijn });
 }
 function werk() {
   const st = S.steps[S.i], r = S.r; S.fase = 'werk'; S.t = 0; S.duur = r.duur; S.pauze = false; S.piep = 9; S.laatste = -1; S.half = false; S.cue = '';
-  toon(`<div class="ses werk">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="cue" id="cue"></div></div><div class="kant"><div class="info" style="justify-content:center"><h2 style="text-align:center">${r.naam}</h2><div class="kl"><div class="tijd num" id="tijd"></div><div class="tel num" id="tel"></div></div><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p></div>
+  toon(`<div class="ses werk">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="cue">${kern(r.v, r.hou)}</div></div><div class="kant"><div class="info" style="justify-content:center"><h2 style="text-align:center">${r.naam}</h2><div class="kl"><div class="tijd num" id="tijd"></div><div class="tel num" id="tel"></div></div><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p></div>
   <button class="pri groot" id="pz">Pauze</button><div class="twee"><button id="tm">Te moeilijk</button><button class="pijn" id="pn">Dit doet pijn</button></div></div></div>`);
   S.F = fig($('#f'), r.v, { w: r.w, m: r.m }); S.scherm = 'werk'; gong(); if (st.k === 'work') zeg('Start.'); schermAan();
   klik({ '#pz': pauze, '#x': stopVraag, '#tm': teMoeilijk, '#pn': pijn });
 }
 function tik(dt) {
-  const r = S.r, fr = r.v.fr; if (S.pauze) return; S.t += dt;
+  if (S.pauze) return; const r = S.r, fr = r && r.v.fr; S.t += dt;
+  if (S.fase === 'deel') { if (!S.wacht && S.t >= S.duur) voor(false); return; }
   const rest = Math.max(0, S.duur - S.t), sec = Math.ceil(rest);
   if (S.fase === 'voor') {
-    S.F.teken(S.t); const a = fr[S.F.i].st; if (a !== S.laatste) { S.laatste = a; document.querySelectorAll('ol.st li').forEach((e, i) => e.classList.toggle('nu', i === a)); }
+    S.F.teken(S.t);
     const w = S.wacht && rest <= 0, e = $('#tijd'); if (e.textContent !== (w ? '' : sec + '')) { e.textContent = w ? '' : sec; if (w) $('#kt').textContent = 'Tik op start als je klaar bent'; }
     if (!S.wacht && sec <= 3 && sec > 0 && sec < S.piep) { S.piep = sec; piep(440, .12); }
     if (rest <= 0 && !S.wacht) werk(); return;
   }
-  let t = S.t; if (r.hou) { const f0 = fr[0].d + fr[0].hold; t = Math.min(S.t + f0 - .8, f0 + fr[1].d + .3); }
-  S.F.teken(t); const c = fr[S.F.i].cue; if (c !== S.cue) { S.cue = c; $('#cue').textContent = c; if (S.t < Math.max(r.cyc * 2, 7) && (S.t > 1.2 || r.hou)) zeg(c, true); }
+  const st = S.steps[S.i]; let t = S.t; if (r.hou) { const f0 = fr[0].d + fr[0].hold; t = Math.min(S.t + f0 - .8, f0 + fr[1].d + .3); }
+  S.F.teken(t); const c = fr[S.F.i].cue; if (c !== S.cue) { S.cue = c; if (st.k !== 'warm' && S.t < Math.max(r.cyc * 2, 7) && (S.t > 1.2 || r.hou)) zeg(c, true); }
   const e = $('#tijd'); if (e.textContent !== sec + '') e.textContent = sec;
   const tel = r.reps ? `${Math.min(r.reps, Math.floor(S.t / r.cyc) + 1)} van ${r.reps}` : r.hou ? 'Adem rustig door' : ''; if ($('#tel').textContent !== tel) { $('#tel').textContent = tel; if (r.reps && Math.floor(S.t / r.cyc) + 1 === r.reps) zeg('Nog één keer.', true); }
   if (!S.half && S.t > S.duur / 2 && S.duur > 20) { S.half = true; if (r.hou) zeg('Halverwege. Blijf ademen.'); }
@@ -674,7 +685,7 @@ function teMoeilijk() {
 function pijn() {
   S.pauze = true; stil(); const st = S.steps[S.i];
   const kies = z => () => { const orig = st.alt || (st.k === 'work' ? st.ex : null), gebruikt = S.steps.filter(x => x.alt).map(x => x.ex).concat(st.ex), a = VERVANG[z].find(x => !gebruikt.includes(x)) || VERVANG[z].find(x => x !== st.ex);
-    if (orig) S.pijn[orig] = z; S.steps.forEach((x, i) => { if (i >= S.i && x.k === st.k && x.ex === st.ex && (x.alt || null) === (st.alt || null)) S.steps[i] = { k: 'work', ex: a, alt: orig || st.ex, set: x.set || 0 }; });
+    if (orig) S.pijn[orig] = z; S.steps.forEach((x, i) => { if (i >= S.i && x.k === st.k && x.ex === st.ex && (x.alt || null) === (st.alt || null)) S.steps[i] = { k: 'work', deel: deel(x), ex: a, alt: orig || st.ex, set: x.set || 0 }; });
     S.steps = S.steps.filter((x, i) => !(i > S.i && st.k !== 'work' && x.ex === a && x.alt === st.ex)); D.live.steps = S.steps; D.live.pijn = S.pijn; bewaar();
     const n = los(S.steps[S.i], S.lv).naam; zeg('Goed dat je stopt. We doen iets anders.'); vraag(`<h2>Goed dat je stopt</h2><p>Probeer in de plaats: <b>${n}</b>. Doet dat ook pijn, sla het dan over. Je sessie telt volledig mee.</p>`, [['Toon de andere oefening', 'pri groot', () => voor(true)], ['Sla over', '', () => { const e = S.steps[S.i].ex; S.steps = S.steps.filter((x, i) => !(i > S.i && x.ex === e && x.alt)); S.i++; stap(); }]]); };
   vraag('<h2>Stop met deze oefening. Waar doet het pijn?</h2>', [['Rug of nek', '', kies('rug')], ['Heup, knie of voet', '', kies('been')], ['Schouder, arm of pols', '', kies('arm')], ['Ergens anders', '', kies('anders')], ['Borst, uitstralend of gevoelloos been, of flauw', 'pijn', alarm], ['Toch geen pijn, ga verder', '', () => { S.pauze = false; }]]);
@@ -730,8 +741,8 @@ function lijst() {
   document.querySelectorAll('[data-k]').forEach(e => { const v = OEF[e.dataset.k].v[1]; fig($('.fig', e), v, { t0: v.fr.length > 2 ? v.fr[0].d + v.fr[0].hold + v.fr[1].d : FIG.cyc(v.fr) - .05, still: 1 }); }); klik({ '#t': home, '[data-k]': e => bekijk(e.dataset.k, 1) });
 }
 function bekijk(k, n) {
-  const o = OEF[k], b = o.v[n], w = !!o.load && n > 0; toon(`<div class="ses"><div class="top"><button id="t">Terug</button><h2 style="flex:1">${o.naam}</h2></div><div class="pod"><div class="merk">${w ? `<span>${o.loadTxt}</span>` : ''}${o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div><div class="fig" id="f"></div><div class="cue" id="cue"></div></div><div class="kant"><div class="info"><h2>${b.naam}</h2><ol class="st">${b.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol><p class="fout"><b>Vaak fout:</b> ${b.fout}</p><p class="s">Je voelt dit in: ${o.feel}.${o.tip ? ' ' + o.tip : ''}</p></div><div class="rij">${['Makkelijker', 'Basis', 'Moeilijker'].map((x, i) => `<button data-n="${i}" class="${i === n ? 'aan' : ''}" style="font-size:var(--f4);padding:.2em">${x}</button>`).join('')}</div><button id="uitleg">Uitleg horen</button></div></div>`);
-  const v = w && b.wfr ? Object.assign({}, b, { fr: b.wfr }) : b, F = fig($('#f'), v, { loop: 1, w }), te = F.teken; let l = -1; F.teken = t => { te(t); if (F.i !== l) { l = F.i; $('#cue').textContent = v.fr[l].cue; document.querySelectorAll('ol.st li').forEach((e, i) => e.classList.toggle('nu', i === v.fr[l].st)); } };
+  const o = OEF[k], b = o.v[n], w = !!o.load && n > 0; toon(`<div class="ses"><div class="top"><button id="t">Terug</button><h2 style="flex:1">${o.naam}</h2></div><div class="pod"><div class="merk">${w ? `<span>${o.loadTxt}</span>` : ''}${o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div><div class="fig" id="f"></div><div class="cue">${kern(b, o.hou)}</div></div><div class="kant"><div class="info"><h2>${b.naam}</h2><ol class="st">${b.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol><p class="fout"><b>Vaak fout:</b> ${b.fout}</p><p class="s">Je voelt dit in: ${o.feel}.${o.tip ? ' ' + o.tip : ''}</p></div><div class="rij">${['Makkelijker', 'Basis', 'Moeilijker'].map((x, i) => `<button data-n="${i}" class="${i === n ? 'aan' : ''}" style="font-size:var(--f4);padding:.2em">${x}</button>`).join('')}</div><button id="uitleg">Uitleg horen</button></div></div>`);
+  const v = w && b.wfr ? Object.assign({}, b, { fr: b.wfr }) : b; fig($('#f'), v, { loop: 1, w });
   klik({ '#t': () => { stil(); lijst(); }, '[data-n]': e => { stil(); bekijk(k, +e.dataset.n); }, '#uitleg': () => { geluidAan(); zeg(b.naam + '. ' + b.stap.join(' ') + ' Vaak fout: ' + b.fout); } });
 }
 /* ---------- instellingen ---------- */

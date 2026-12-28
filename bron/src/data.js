@@ -17,7 +17,7 @@ const OEF = {
 /* ================= SESSIE A ================= */
 squat: { naam: 'Squat naar stoel', groep: 'Benen', mat: ['stoel'], load: 'gewicht', loadTxt: '1 gewicht tegen je borst', feel: 'bovenbenen en billen', tip: 'Zet de stoel met de leuning tegen de muur.',
   v: [
-  { naam: 'Rustig opstaan uit de stoel', tr: ['h', 2, 0], props: [stoel(172, -1)], fr: [
+  { kort: 'Ga traag zitten, dan kom recht', naam: 'Rustig opstaan uit de stoel', tr: ['h', 2, 0], props: [stoel(172, -1)], fr: [
       f(st({ aN: T(322, 160, -1), aF: T(322, 160, -1) }), 2, .8, 'Kom recht', 2),
       f({ h: [222, 90], t: 62, hd: 80, aN: T(292, 104, -1), aF: T(292, 104, -1) }, 2.6, .2, 'Ga zitten', 0),
       f({ h: [218, 88], t: 88, aN: T(288, 104, -1), aF: T(288, 104, -1) }, .6, .8, 'Even zitten', 1)],
@@ -50,15 +50,15 @@ roeien: { naam: 'Roeien met steun', groep: 'Bovenlichaam', mat: ['stoel'], load:
 
 birddog: { naam: 'Bird dog', groep: 'Rug en core', mat: [], feel: 'onderrug, billen en buik',
   v: [
-  { naam: 'Eén been naar achter schuiven', tr: ['anN', 0, 1], props: [mat(110, 300)], fr: [
+  { kort: 'Schuif naar achter, dan wissel', naam: 'Eén been naar achter schuiven', tr: ['anN', 0, 1], props: [mat(110, 300)], fr: [
       f(vier(), 1.5, .5, 'Terug', 2), f(vier({ lN: T(100, 14, 1), fN: 200 }), 1.8, .8, 'Schuif naar achter', 1),
       f(vier(), 1.5, .5, 'Terug', 2), f(vier({ lF: T(100, 14, 1), fF: 200 }), 1.8, .8, 'Ander been', 1)],
     stap: ['Steun op handen en knieën, rug recht.', 'Schuif één been over de mat naar achter.', 'Schuif terug en wissel van been.'], fout: 'Je onderrug zakt door. Trek je navel licht in.' },
-  { naam: 'Arm en been strekken', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
+  { kort: 'Strek en hou, dan wissel', naam: 'Arm en been strekken', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
       f(vier(), 1.5, .4, 'Terug', 2), f(vier({ aN: T(424, 116, -1), lF: T(78, 108, 1), fF: 268 }), 1.8, 1.2, 'Strek en hou', 1),
       f(vier(), 1.5, .4, 'Terug', 2), f(vier({ aF: T(424, 116, -1), lN: T(78, 108, 1), fN: 268 }), 1.8, 1.2, 'Andere kant', 1)],
     stap: ['Steun op handen en knieën, rug recht.', 'Strek één arm en het andere been.', 'Kom terug en wissel van kant.'], fout: 'Je heup draait open. Hou je heupen recht naar de vloer.' },
-  { naam: 'Strekken en elleboog naar knie', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
+  { kort: 'Strek, dan elleboog naar knie', naam: 'Strekken en elleboog naar knie', tr: [['haN', 0, 1], ['anF', 0, 1]], props: [mat(110, 300)], fr: [
       f(vier({ aN: T(296, 52, 1), lF: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier({ aN: T(424, 116, 1), lF: T(78, 108, 1), fF: 268 }), 1.8, 1, 'Strek en hou', 1),
       f(vier({ aN: T(296, 52, 1), lF: T(206, 44, 1), c: 10 }), 1.6, .4, 'Elleboog naar knie', 2), f(vier(), 1, .2, 'Zet neer', 0),
       f(vier({ aF: T(296, 52, 1), lN: T(206, 44, 1), c: 10 }), 1.6, .4, 'Andere kant', 2), f(vier({ aF: T(424, 116, 1), lN: T(78, 108, 1), fN: 268 }), 1.8, 1, 'Strek en hou', 1),
@@ -67,13 +67,13 @@ birddog: { naam: 'Bird dog', groep: 'Rug en core', mat: [], feel: 'onderrug, bil
 
 eenbeen: { naam: 'Staan op één been', groep: 'Evenwicht', mat: ['stoel'], hou: 1, kant: BEEN, kantTxt: 'optillen', feel: 'enkel, bil en buik', tip: 'Blijf vlak naast de stoel staan.',
   v: [
-  { naam: 'Tenen blijven op de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
+  { kort: 'Hiel omhoog en hou vast', naam: 'Tenen blijven op de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
       f(st({ aF: T(338, 177, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 177, -1), lN: T(284, 28, 1), fN: -55 }), 1.5, 5, 'Hou vast', 1)],
     stap: ['Sta naast de stoel, één hand op de leuning.', 'Til je hiel op, je tenen blijven op de grond.', 'Kijk recht vooruit en hou vast.'], fout: 'Je kijkt naar je voeten. Kies een punt recht voor je.' },
-  { naam: 'Eén voet van de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
+  { kort: 'Voet los en hou vast', naam: 'Eén voet van de grond', props: [stoel(338, -1)], tr: ['anN', 0, 1], fr: [
       f(st({ aF: T(338, 177, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 177, -1), lN: T(292, 56, 1), fN: -25 }), 1.5, 5, 'Hou vast', 1)],
     stap: ['Sta naast de stoel, één hand op de leuning.', 'Til één voet van de grond.', 'Kijk recht vooruit en hou vast.'], fout: 'Je leunt zwaar op de stoel. Raak hem alleen licht aan.' },
-  { naam: 'Knie hoog, hand los boven de stoel', props: [stoel(338, -1)], tr: ['knN', 0, 1], fr: [
+  { kort: 'Knie hoog en hou vast', naam: 'Knie hoog, hand los boven de stoel', props: [stoel(338, -1)], tr: ['knN', 0, 1], fr: [
       f(st({ aF: T(338, 196, -1) }), 1.5, 1, 'Sta recht', 0), f(st({ aF: T(338, 196, -1), lN: T(366, 88, 1), fN: -10 }), 1.8, 5, 'Hou vast', 1)],
     stap: ['Sta naast de stoel, je hand net boven de leuning.', 'Til je knie tot heuphoogte.', 'Hou vast en grijp de stoel als je wankelt.'], fout: 'Je hangt achterover. Maak je lang en blijf recht.' }] },
 
@@ -97,7 +97,7 @@ brug: { naam: 'Heupbrug', groep: 'Benen en billen', mat: [], load: 'elastiek', l
   { naam: 'Heupbrug', tr: ['h', 0, 1], band: 'knie', props: [mat(130, 300)], fr: [
       f(rug(), 2, .5, 'Zak traag', 2), f(rug({ h: [286, 73], t: 212 }), 1.8, 1, 'Til en knijp', 1)],
     stap: ['Lig op je rug, voeten plat, knieën gebogen.', 'Til je heupen tot je lijf een rechte lijn is.', 'Knijp je billen samen en zak traag terug.'], fout: 'Je trekt je rug hol. Stop bij de rechte lijn.' },
-  { naam: 'Heupbrug met voetje lichten', tr: ['anN', 1, 2], band: 'knie', props: [mat(130, 300)], fr: [
+  { kort: 'Heupen hoog, voeten om de beurt los', naam: 'Heupbrug met voetje lichten', tr: ['anN', 1, 2], band: 'knie', props: [mat(130, 300)], fr: [
       f(rug(), 2, .5, 'Zak traag', 2), f(rug({ h: [286, 73], t: 212 }), 1.6, .5, 'Til je heupen', 0),
       f(rug({ h: [286, 73], t: 212, lN: T(368, 40, 1) }), .8, .7, 'Rechtervoet los', 1), f(rug({ h: [286, 73], t: 212 }), .8, .3, 'Zet neer', 1),
       f(rug({ h: [286, 73], t: 212, lF: T(368, 40, 1) }), .8, .7, 'Linkervoet los', 1), f(rug({ h: [286, 73], t: 212 }), .8, .3, 'Zet neer', 1)],
@@ -120,15 +120,15 @@ bandroei: { naam: 'Zittend roeien', groep: 'Bovenlichaam', mat: [], load: 'elast
 
 deadbug: { naam: 'Dead bug', groep: 'Rug en core', mat: [], feel: 'diepe buikspieren',
   v: (() => { const d = o => rug(Object.assign({ lN: T(376, 102, 1), lF: T(376, 102, 1), aN: A(90, 90), aF: A(90, 90), fN: 60, fF: 60 }, o)); return [
-  { naam: 'Tenen tikken', tr: ['anN', 0, 1], props: [mat(130, 320)], fr: [
+  { kort: 'Tik de mat, dan wissel', naam: 'Tenen tikken', tr: ['anN', 0, 1], props: [mat(130, 320)], fr: [
       f(d({ aN: A(-6, 0), aF: A(-6, 0) }), 1.5, .3, 'Terug', 2), f(d({ aN: A(-6, 0), aF: A(-6, 0), lN: T(388, 18, 1), fN: 20 }), 1.8, .3, 'Tik de mat', 1),
       f(d({ aN: A(-6, 0), aF: A(-6, 0) }), 1.5, .3, 'Terug', 2), f(d({ aN: A(-6, 0), aF: A(-6, 0), lF: T(388, 18, 1), fF: 20 }), 1.8, .3, 'Ander been', 1)],
     stap: ['Lig op je rug, knieën boven je heupen.', 'Tik traag met één voet op de mat.', 'Breng je been terug en wissel.'], fout: 'Je onderrug komt los. Duw hem zacht in de mat.' },
-  { naam: 'Arm en been laten zakken', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 360)], fr: [
+  { kort: 'Laat zakken, dan wissel', naam: 'Arm en been laten zakken', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 360)], fr: [
       f(d(), 1.6, .3, 'Terug', 2), f(d({ lN: T(392, 18, 1), fN: 20, aF: A(162, 162) }), 2, .5, 'Laat zakken', 1),
       f(d(), 1.6, .3, 'Terug', 2), f(d({ lF: T(392, 18, 1), fF: 20, aN: A(162, 162) }), 2, .5, 'Andere kant', 1)],
     stap: ['Lig op je rug, armen en knieën omhoog.', 'Laat één arm en het andere been zakken.', 'Kom terug en wissel van kant.'], fout: 'Je onderrug komt los. Duw hem zacht in de mat.' },
-  { naam: 'Dead bug met gestrekt been', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 390)], fr: [
+  { kort: 'Strek je been, dan wissel', naam: 'Dead bug met gestrekt been', tr: [['haF', 0, 1], ['anN', 0, 1]], props: [mat(90, 390)], fr: [
       f(d(), 1.8, .3, 'Terug', 2), f(d({ lN: T(448, 40, 1), fN: 60, aF: A(162, 162) }), 2.4, .8, 'Strek je been', 1),
       f(d(), 1.8, .3, 'Terug', 2), f(d({ lF: T(448, 40, 1), fF: 60, aN: A(162, 162) }), 2.4, .8, 'Andere kant', 1)],
     stap: ['Lig op je rug, armen en knieën omhoog.', 'Strek één been net boven de mat, met de andere arm.', 'Kom terug en wissel van kant.'], fout: 'Je onderrug komt los. Hou je been dan wat hoger.' }]; })() },
@@ -188,10 +188,10 @@ zijplank: { naam: 'Zijplank op de knieën', groep: 'Rug en core', mat: [], kant:
   { naam: 'Heup optillen en zakken', props: pr, tr: ['h', 0, 1], fr: [
       f(z(), 1.8, .6, 'Zak traag', 2), f(hoog(), 1.8, 1, 'Til je heup', 1)],
     stap: ['Lig op je zij, steun op je onderarm, knieën gebogen.', 'Til je heup van de mat.', 'Zak traag terug.'], fout: 'Je hangt in je schouder. Duw de vloer weg.' },
-  { naam: 'Zijplank vasthouden', props: pr, tr: ['h', 0, 1], fr: [
+  { kort: 'Til je heup en hou vast', naam: 'Zijplank vasthouden', props: pr, tr: ['h', 0, 1], fr: [
       f(z(), 1.8, 1.2, 'Rust even', 2), f(hoog(), 1.8, 6, 'Hou vast', 1)],
     stap: ['Lig op je zij, elleboog onder je schouder.', 'Til je heup en hou 6 tellen vast.', 'Zak, rust even en herhaal.'], fout: 'Je heup zakt weg. Hou een rechte lijn van knie tot hoofd.' },
-  { naam: 'Zijplank met been omhoog', props: pr, tr: ['anN', 1, 2], fr: [
+  { kort: 'Heup hoog, dan been omhoog', naam: 'Zijplank met been omhoog', props: pr, tr: ['anN', 1, 2], fr: [
       f(z({ lN: A(-8, -4, 1, 1), fN: 10 }), 1.8, 1, 'Zak en rust', 2), f(hoog({ lN: A(-16, -14, 1, 1), fN: 10 }), 1.8, .5, 'Til je heup', 0), f(hoog({ lN: A(10, 12, 1, 1), fN: 24 }), 1.4, 1.5, 'Been omhoog', 1), f(hoog({ lN: A(-16, -14, 1, 1), fN: 10 }), 1.4, .5, 'Been omlaag', 1)],
     stap: ['Til je heup, je bovenste been is gestrekt.', 'Til je bovenste been op en laat het zakken.', 'Zak, rust even en herhaal.'], fout: 'Je rolt achterover. Hou je heupen boven elkaar.' }]; })() },
 
@@ -215,7 +215,7 @@ katkoe: { naam: 'Kat-koe', groep: 'Mobiliteit', mat: [], feel: 'je hele rug, soe
   { naam: 'Kat-koe', props: [mat(120, 270)], tr: ['hd', 1, 0], fr: [
       f(vier({ c: -14, hd: 46 }), 2.4, .6, 'Borst vooruit', 2), f(vier({ c: 24, hd: -48 }), 2.4, .6, 'Maak je rug bol', 1)],
     stap: ['Steun op handen en knieën.', 'Maak je rug bol en laat je hoofd hangen.', 'Laat je buik zakken en kijk naar voor.'], fout: 'Je gaat te snel. Beweeg op je ademhaling.' },
-  { naam: 'Kat-koe en billen naar je hielen', props: [mat(110, 300)], tr: ['h', 2, 3], fr: [
+  { kort: 'Bol, hol, dan billen naar je hielen', naam: 'Kat-koe en billen naar je hielen', props: [mat(110, 300)], tr: ['h', 2, 3], fr: [
       f(vier(), 1.8, .2, 'Kom terug', 2), f(vier({ c: -14, hd: 46 }), 2, .5, 'Borst vooruit', 1), f(vier({ c: 24, hd: -48 }), 2.2, .5, 'Maak je rug bol', 0),
       f(vier({ h: [172, 57], t: -1, hd: -20, c: 8, aN: T(352, 8, 1), aF: T(352, 8, 1) }), 2.4, 1.2, 'Billen naar je hielen', 2)],
     stap: ['Maak je rug bol, op handen en knieën.', 'Laat je buik zakken en kijk naar voor.', 'Zak met je billen naar je hielen en kom terug.'], fout: 'Je houdt je adem in. Adem uit als je zakt.' }] },

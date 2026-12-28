@@ -57,16 +57,18 @@ function los(st, lv) { // stap -> alles wat het scherm nodig heeft
   return { o, v, naam: b.naam, w, hou: !!o.hou, duur: o.hou ? sec : reps * c, cyc: c, reps, kant: k ? k[st.set] + (o.kantTxt ? ' ' + o.kantTxt : '') : '', m: k && st.set === 1, stap: b.stap, fout: b.fout, badge: w ? o.loadTxt : o.load && s < 2 ? 'Zonder ' + o.load : '' };
 }
 function maakSessie(type) {
-  const lv = {}, steps = []; Object.keys(WARM).forEach(ex => steps.push({ k: 'warm', ex }));
+  const lv = {}, steps = []; Object.keys(WARM).forEach(ex => steps.push({ k: 'warm', deel: 'warm', ex }));
   const alts = [];
   for (const k of SESSIES[type].oef) { const q = oefD(k); lv[k] = q.s; let st = { k: 'work', ex: k };
     if (q.pijn >= 2) { const a = VERVANG[q.zone || 'anders'].find(x => !alts.includes(x)) || VERVANG[q.zone || 'anders'][0]; alts.push(a); st = { k: 'work', ex: a, alt: k }; }
-    for (let s = 0; s < 2; s++) steps.push(Object.assign({ set: s }, st)); }
-  SESSIES[type].stretch.forEach(([ex, kant]) => steps.push({ k: 'stretch', ex, kant }));
+    for (let s = 0; s < 2; s++) steps.push(Object.assign({ set: s, deel: 'work' }, st)); }
+  SESSIES[type].stretch.forEach(([ex, kant]) => steps.push({ k: 'stretch', deel: 'stretch', ex, kant }));
   return { type, steps, lv, i: 0, hard: {}, pijn: {}, d: vandaag() };
 }
-const prepTijd = (st, i, a) => st.k === 'warm' ? (i ? 6 : 12) : st.k === 'stretch' ? 8 : a[i - 1] && a[i - 1].k === 'warm' ? 25 : 30;
-const totaal = s => s.steps.reduce((t, st, i) => t + prepTijd(st, i, s.steps) + los(st, s.lv).duur, 0);
+const deel = st => st.deel || st.k, nieuwDeel = (a, i) => !i || deel(a[i - 1]) !== deel(a[i]);
+const DEEL = { warm: ['Opwarming', 'Eerst opwarmen', 'Rustige bewegingen om je lijf los te maken. De echte oefeningen komen hierna.', 'Start de opwarming'], work: ['Oefeningen', 'Nu de echte oefeningen', 'Je bent opgewarmd. Je doet elke oefening 2 keer, met rust ertussen.', 'Start de oefeningen'], stretch: ['Stretchen', 'Tot slot stretchen', 'Het zware werk zit erop. Rek rustig en adem door.', 'Start het stretchen'] };
+const prepTijd = (st, i, a) => st.k === 'warm' ? (i ? 6 : 12) : st.k === 'stretch' ? 8 : a[i - 1] && deel(a[i - 1]) === 'warm' ? 15 : 30;
+const totaal = s => s.steps.reduce((t, st, i) => t + (i && nieuwDeel(s.steps, i) ? 10 : 0) + prepTijd(st, i, s.steps) + los(st, s.lv).duur, 0);
 function spullen(s) { const m = []; for (const st of s.steps) { if (st.k !== 'work' || st.alt) continue; const o = OEF[st.ex], n = s.lv[st.ex], b = o.v[n === 0 ? 0 : n >= 5 ? 2 : 1]; for (const p of b.props || []) { if (p.k === 'stoel') m.push('stoel'); if (p.k === 'roller') m.push('foamroller'); } if (o.load && n >= 2) m.push(o.load); } return [...new Set(m)]; }
 
 /* ---------- plaatjes ---------- */
@@ -90,7 +92,7 @@ function home() {
   if (!D.ok) L = `<h2>Eerst even overleggen</h2><p>${D.alarm ? 'Je kreeg klachten tijdens een sessie.' : 'Je gaf een gezondheidspunt aan.'} Bespreek het eerst met je huisarts of kinesist.</p><div style="flex:1"></div><button class="pri groot" id="okk">Ik heb overlegd en mag starten</button>`;
   else if (rust) L = `<h1>Vandaag rust</h1><p>Goed gedaan. Je spieren worden sterker terwijl je rust.</p><div class="fig" id="f"></div><div class="kaart"><span class="s">Volgende sessie</span><h2>${mooi(volgende())}</h2></div>`;
   else { const s = maakSessie(t), n = SESSIES[t].oef.map(k => OEF[k].groep.split(' ')[0].toLowerCase());
-    L = `<div><span class="s">Vandaag</span><h1>Sessie ${t}</h1><p>${Math.round(totaal(s) / 60)} minuten, voor je hele lijf</p></div><div class="fig" id="f"></div><button class="pri groot" id="go">${D.live ? 'Ga verder' : 'Start'}</button>`; }
+    L = `<div><span class="s">Vandaag</span><h1>Sessie ${t}</h1><p>${Math.round(totaal(s) / 60)} minuten: opwarmen, oefenen, stretchen</p></div><div class="fig" id="f"></div><button class="pri groot" id="go">${D.live ? 'Ga verder' : 'Start'}</button>`; }
   toon(`<div class="pag"><div class="kop"><h2>Dag${D.naam ? ' ' + esc(D.naam) : ''}</h2><span class="s">${mooi(vandaag())}</span></div><div class="home"><section class="kaart van">${L}</section>
   <section class="kaart">${d ? `<div class="tussen"><h2>${esc(d.naam)}</h2></div>${foto(d)}${balk(d)}<div class="tussen num"><b>${euro(d.saldo)} van ${euro(d.bedrag)}</b><span class="s">${d.saldo >= d.bedrag ? 'Doel bereikt!' : nogTxt(d)}</span></div>${d.saldo >= d.bedrag ? '<button class="geel" id="bereikt">Bekijk je beloning</button>' : ''}` : `<h2>Waar spaar je voor?</h2>${foto()}<p>${D.pot ? `Er staat al ${euro(D.pot)} klaar.` : 'Elke sessie levert 5 euro op.'}</p><button class="geel" id="nieuw">Kies een spaardoel</button>`}</section></div>
   <div class="nav"><button id="kal">Kalender</button><button id="oef">Oefeningen</button><button id="ins">Instellingen</button></div></div>`);
@@ -137,44 +139,52 @@ function klaarleggen(t) {
   const muur = s.steps.some(x => x.ex === 'tandem' || x.ex === 'kuit' || x.ex === 'hielen');
   toon(`<div class="pag"><h1>Leg dit klaar</h1><div class="mat"><div class="kaart">${IC.mat}Mat</div>${m.map(k => `<div class="kaart">${IC[k]}${T_[k]}</div>`).join('')}</div><p class="s">${m.includes('stoel') ? 'Zet de stoel met de leuning tegen de muur. ' : ''}${muur ? 'Kies een plek naast een vrije muur. ' : ''}Zet de iPad rechtop naast je mat en zet het geluid aan.</p><div class="rij"><button id="t">Terug</button><button class="pri groot" id="v" style="flex:2">Alles ligt klaar</button></div></div>`);
   zeg('Leg klaar: een mat' + (m.length ? ', ' + m.map(k => ({ stoel: 'een stevige stoel', gewicht: 'je gewichten', elastiek: 'je elastiek', foamroller: 'je foamroller' }[k])).join(' en ') : '') + '.');
-  klik({ '#t': home, '#v': () => { S = s; D.live = s; geluidAan(); schermAan(); zeg('We beginnen met de opwarming.'); stap(true); } });
+  klik({ '#t': home, '#v': () => { S = s; D.live = s; geluidAan(); schermAan(); stap(); } });
 }
 function hervat() { S = D.live; schermAan(); stap(); }
-function stap(eerst) { S.scherm = null; if (S.i >= S.steps.length) return einde(); D.live = { type: S.type, steps: S.steps, lv: S.lv, i: S.i, hard: S.hard, pijn: S.pijn, d: S.d }; bewaar(); voor(false, eerst); }
-const stippen = () => { let u = '', p = null; S.steps.forEach((s, i) => { u += `<i class="${i < S.i ? 'k' : i === S.i ? 'n' : ''}" ${p && p !== s.k ? 'style="margin-left:12px"' : ''}></i>`; p = s.k; }); return u; };
-const kopje = () => `<div class="top"><b class="s">${{ warm: 'Opwarming', work: 'Oefeningen', stretch: 'Stretchen' }[S.steps[S.i].k]}</b><div class="stip">${stippen()}</div><button id="x">Stop</button></div>`;
+function stap(eerst) { S.scherm = null; if (S.i >= S.steps.length) return einde(); D.live = { type: S.type, steps: S.steps, lv: S.lv, i: S.i, hard: S.hard, pijn: S.pijn, d: S.d }; bewaar(); nieuwDeel(S.steps, S.i) ? deelScherm() : voor(false); }
+const kopje = () => { const n = deel(S.steps[S.i]); return `<div class="top"><div class="delen">${Object.keys(DEEL).map((k, q) => `<div class="${k === n ? 'nu' : ''}"><b>${q + 1}. ${DEEL[k][0]}</b><div class="stip">${S.steps.map((s, i) => deel(s) === k ? `<i class="${i < S.i ? 'k' : i === S.i ? 'n' : ''}"></i>` : '').join('')}</div></div>`).join('')}</div><button id="x">Stop</button></div>`; };
+function deelScherm() {
+  const k = deel(S.steps[S.i]), d = DEEL[k], n = Object.keys(DEEL).indexOf(k) + 1; S.fase = 'deel'; S.t = 0; S.duur = 10; S.wacht = n === 1; S.pauze = false; S.r = null;
+  toon(`<div class="pag">${kopje()}<div class="midden" style="flex:1;height:auto;width:100%;text-align:center"><p class="s">Deel ${n} van 3</p><h1 class="reus">${d[1]}</h1><p>${d[2]}</p><button class="pri groot" id="go">${d[3]}</button><p class="s">${n === 1 ? '&nbsp;' : 'Gaat vanzelf verder.'}</p></div></div>`);
+  S.scherm = 'deel'; zeg(`${d[1]}. ${d[2]}`); klik({ '#go': () => voor(false), '#x': stopVraag });
+}
+/* vaste, rustige instructie: eerst de beweging, dan de weg terug */
+const kern = (v, hou) => v.kort || (hou ? v.fr[1].cue : [...new Set([v.fr[1].cue, v.fr[0].cue])].join(', dan ').replace(/, dan (.)/g, (m, c) => ', dan ' + c.toLowerCase()));
 const merk = (r, set) => `<div class="merk">${r.kant ? `<span class="g">${r.kant}</span>` : ''}${r.badge ? `<span>${r.badge}</span>` : ''}${r.o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div>`;
 /* voorbereiding = rust + voordoen */
-function voor(nieuw, eerst) {
-  const st = S.steps[S.i], r = los(st, S.lv), id = st.ex + (S.lv[st.ex] ?? ''), her = st.set === 1 && !nieuw, onbekend = !D.gezien[id] && !her, vorig = S.steps[S.i - 1], rust = vorig && vorig.k === 'work' && !nieuw;
+const plaats = st => { const g = S.steps.filter(x => deel(x) === deel(st)); return `${DEEL[deel(st)][0]}, ${g.indexOf(st) + 1} van ${g.length}`; };
+function voor(nieuw) {
+  const st = S.steps[S.i], r = los(st, S.lv), id = st.ex + (S.lv[st.ex] ?? ''), her = st.set === 1 && !nieuw, onbekend = !D.gezien[id] && !her, vorig = S.steps[S.i - 1], rust = vorig && vorig.k === 'work' && deel(vorig) === deel(st) && !nieuw;
   S.r = r; S.fase = 'voor'; S.t = 0; S.duur = nieuw ? 20 : prepTijd(st, S.i, S.steps); S.wacht = onbekend || nieuw; S.pauze = false; S.piep = 9; S.laatste = -1;
   toon(`<div class="ses">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="voet"><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p>${r.o.feel ? `<p class="s">Je voelt dit in: ${r.o.feel}.</p>` : ''}</div></div><div class="kant"><div class="info"><div class="klok"><span id="kt">${rust ? 'Rust' : 'Maak je klaar'}</span><b class="num" id="tijd"></b></div>
-  <div>${st.k === 'work' ? `<span class="s">${st.alt ? 'In de plaats' : r.o.groep}, reeks ${st.set + 1} van 2</span>` : ''}<h2>${r.naam}</h2></div><ol class="st">${r.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>
+  <div><span class="s">${st.k === 'work' ? `${st.alt ? 'In de plaats' : r.o.groep}, reeks ${st.set + 1} van 2` : plaats(st)}</span><h2>${r.naam}</h2></div><ol class="st">${r.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol></div>
   <button class="pri" id="go">Ik ben klaar, start</button><div class="twee"><button id="uitleg">Uitleg horen</button><button id="pz">Pauze</button>${st.k === 'work' ? '<button id="tm">Te moeilijk</button><button class="pijn" id="pn">Dit doet pijn</button>' : ''}</div></div></div>`);
   S.F = fig($('#f'), r.v, { w: r.w, m: r.m }); S.scherm = 'voor';
   const kort = st.k !== 'work'; S.tekst = `${r.naam}. ${r.kant ? r.kant + '. ' : ''}${r.w ? r.badge + '. ' : ''}${r.stap.join(' ')}${kort ? '' : ' Vaak fout: ' + r.fout}`;
-  const spreek = () => { D.gezien[id] = (D.gezien[id] || 0) + 1; zeg((eerst ? 'We beginnen met de opwarming. ' : nieuw ? 'Hier is een andere versie. ' : rust ? 'Rust even. Straks: ' : '') + S.tekst); };
+  const spreek = () => { D.gezien[id] = (D.gezien[id] || 0) + 1; zeg((nieuw ? 'Hier is een andere versie. ' : rust ? 'Rust even. Straks: ' : '') + S.tekst); };
   if (her) zeg(r.kant ? `Rust even. Straks de andere kant: ${r.kant}.` : 'Rust even. Straks nog een reeks.'); else spreek();
   klik({ '#go': werk, '#uitleg': () => zeg(S.tekst), '#pz': pauze, '#x': stopVraag, '#tm': teMoeilijk, '#pn': pijn });
 }
 function werk() {
   const st = S.steps[S.i], r = S.r; S.fase = 'werk'; S.t = 0; S.duur = r.duur; S.pauze = false; S.piep = 9; S.laatste = -1; S.half = false; S.cue = '';
-  toon(`<div class="ses werk">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="cue" id="cue"></div></div><div class="kant"><div class="info" style="justify-content:center"><h2 style="text-align:center">${r.naam}</h2><div class="kl"><div class="tijd num" id="tijd"></div><div class="tel num" id="tel"></div></div><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p></div>
+  toon(`<div class="ses werk">${kopje()}<div class="pod">${merk(r)}<div class="fig" id="f"></div><div class="cue">${kern(r.v, r.hou)}</div></div><div class="kant"><div class="info" style="justify-content:center"><h2 style="text-align:center">${r.naam}</h2><div class="kl"><div class="tijd num" id="tijd"></div><div class="tel num" id="tel"></div></div><p class="fout"><b>${st.k === 'work' && !st.alt ? 'Vaak fout' : 'Let op'}:</b> ${r.fout}</p></div>
   <button class="pri groot" id="pz">Pauze</button><div class="twee"><button id="tm">Te moeilijk</button><button class="pijn" id="pn">Dit doet pijn</button></div></div></div>`);
   S.F = fig($('#f'), r.v, { w: r.w, m: r.m }); S.scherm = 'werk'; gong(); if (st.k === 'work') zeg('Start.'); schermAan();
   klik({ '#pz': pauze, '#x': stopVraag, '#tm': teMoeilijk, '#pn': pijn });
 }
 function tik(dt) {
-  const r = S.r, fr = r.v.fr; if (S.pauze) return; S.t += dt;
+  if (S.pauze) return; const r = S.r, fr = r && r.v.fr; S.t += dt;
+  if (S.fase === 'deel') { if (!S.wacht && S.t >= S.duur) voor(false); return; }
   const rest = Math.max(0, S.duur - S.t), sec = Math.ceil(rest);
   if (S.fase === 'voor') {
-    S.F.teken(S.t); const a = fr[S.F.i].st; if (a !== S.laatste) { S.laatste = a; document.querySelectorAll('ol.st li').forEach((e, i) => e.classList.toggle('nu', i === a)); }
+    S.F.teken(S.t);
     const w = S.wacht && rest <= 0, e = $('#tijd'); if (e.textContent !== (w ? '' : sec + '')) { e.textContent = w ? '' : sec; if (w) $('#kt').textContent = 'Tik op start als je klaar bent'; }
     if (!S.wacht && sec <= 3 && sec > 0 && sec < S.piep) { S.piep = sec; piep(440, .12); }
     if (rest <= 0 && !S.wacht) werk(); return;
   }
-  let t = S.t; if (r.hou) { const f0 = fr[0].d + fr[0].hold; t = Math.min(S.t + f0 - .8, f0 + fr[1].d + .3); }
-  S.F.teken(t); const c = fr[S.F.i].cue; if (c !== S.cue) { S.cue = c; $('#cue').textContent = c; if (S.t < Math.max(r.cyc * 2, 7) && (S.t > 1.2 || r.hou)) zeg(c, true); }
+  const st = S.steps[S.i]; let t = S.t; if (r.hou) { const f0 = fr[0].d + fr[0].hold; t = Math.min(S.t + f0 - .8, f0 + fr[1].d + .3); }
+  S.F.teken(t); const c = fr[S.F.i].cue; if (c !== S.cue) { S.cue = c; if (st.k !== 'warm' && S.t < Math.max(r.cyc * 2, 7) && (S.t > 1.2 || r.hou)) zeg(c, true); }
   const e = $('#tijd'); if (e.textContent !== sec + '') e.textContent = sec;
   const tel = r.reps ? `${Math.min(r.reps, Math.floor(S.t / r.cyc) + 1)} van ${r.reps}` : r.hou ? 'Adem rustig door' : ''; if ($('#tel').textContent !== tel) { $('#tel').textContent = tel; if (r.reps && Math.floor(S.t / r.cyc) + 1 === r.reps) zeg('Nog één keer.', true); }
   if (!S.half && S.t > S.duur / 2 && S.duur > 20) { S.half = true; if (r.hou) zeg('Halverwege. Blijf ademen.'); }
@@ -191,7 +201,7 @@ function teMoeilijk() {
 function pijn() {
   S.pauze = true; stil(); const st = S.steps[S.i];
   const kies = z => () => { const orig = st.alt || (st.k === 'work' ? st.ex : null), gebruikt = S.steps.filter(x => x.alt).map(x => x.ex).concat(st.ex), a = VERVANG[z].find(x => !gebruikt.includes(x)) || VERVANG[z].find(x => x !== st.ex);
-    if (orig) S.pijn[orig] = z; S.steps.forEach((x, i) => { if (i >= S.i && x.k === st.k && x.ex === st.ex && (x.alt || null) === (st.alt || null)) S.steps[i] = { k: 'work', ex: a, alt: orig || st.ex, set: x.set || 0 }; });
+    if (orig) S.pijn[orig] = z; S.steps.forEach((x, i) => { if (i >= S.i && x.k === st.k && x.ex === st.ex && (x.alt || null) === (st.alt || null)) S.steps[i] = { k: 'work', deel: deel(x), ex: a, alt: orig || st.ex, set: x.set || 0 }; });
     S.steps = S.steps.filter((x, i) => !(i > S.i && st.k !== 'work' && x.ex === a && x.alt === st.ex)); D.live.steps = S.steps; D.live.pijn = S.pijn; bewaar();
     const n = los(S.steps[S.i], S.lv).naam; zeg('Goed dat je stopt. We doen iets anders.'); vraag(`<h2>Goed dat je stopt</h2><p>Probeer in de plaats: <b>${n}</b>. Doet dat ook pijn, sla het dan over. Je sessie telt volledig mee.</p>`, [['Toon de andere oefening', 'pri groot', () => voor(true)], ['Sla over', '', () => { const e = S.steps[S.i].ex; S.steps = S.steps.filter((x, i) => !(i > S.i && x.ex === e && x.alt)); S.i++; stap(); }]]); };
   vraag('<h2>Stop met deze oefening. Waar doet het pijn?</h2>', [['Rug of nek', '', kies('rug')], ['Heup, knie of voet', '', kies('been')], ['Schouder, arm of pols', '', kies('arm')], ['Ergens anders', '', kies('anders')], ['Borst, uitstralend of gevoelloos been, of flauw', 'pijn', alarm], ['Toch geen pijn, ga verder', '', () => { S.pauze = false; }]]);
@@ -247,8 +257,8 @@ function lijst() {
   document.querySelectorAll('[data-k]').forEach(e => { const v = OEF[e.dataset.k].v[1]; fig($('.fig', e), v, { t0: v.fr.length > 2 ? v.fr[0].d + v.fr[0].hold + v.fr[1].d : FIG.cyc(v.fr) - .05, still: 1 }); }); klik({ '#t': home, '[data-k]': e => bekijk(e.dataset.k, 1) });
 }
 function bekijk(k, n) {
-  const o = OEF[k], b = o.v[n], w = !!o.load && n > 0; toon(`<div class="ses"><div class="top"><button id="t">Terug</button><h2 style="flex:1">${o.naam}</h2></div><div class="pod"><div class="merk">${w ? `<span>${o.loadTxt}</span>` : ''}${o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div><div class="fig" id="f"></div><div class="cue" id="cue"></div></div><div class="kant"><div class="info"><h2>${b.naam}</h2><ol class="st">${b.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol><p class="fout"><b>Vaak fout:</b> ${b.fout}</p><p class="s">Je voelt dit in: ${o.feel}.${o.tip ? ' ' + o.tip : ''}</p></div><div class="rij">${['Makkelijker', 'Basis', 'Moeilijker'].map((x, i) => `<button data-n="${i}" class="${i === n ? 'aan' : ''}" style="font-size:var(--f4);padding:.2em">${x}</button>`).join('')}</div><button id="uitleg">Uitleg horen</button></div></div>`);
-  const v = w && b.wfr ? Object.assign({}, b, { fr: b.wfr }) : b, F = fig($('#f'), v, { loop: 1, w }), te = F.teken; let l = -1; F.teken = t => { te(t); if (F.i !== l) { l = F.i; $('#cue').textContent = v.fr[l].cue; document.querySelectorAll('ol.st li').forEach((e, i) => e.classList.toggle('nu', i === v.fr[l].st)); } };
+  const o = OEF[k], b = o.v[n], w = !!o.load && n > 0; toon(`<div class="ses"><div class="top"><button id="t">Terug</button><h2 style="flex:1">${o.naam}</h2></div><div class="pod"><div class="merk">${w ? `<span>${o.loadTxt}</span>` : ''}${o.boven ? '<span>Van bovenaf gezien</span>' : ''}</div><div class="fig" id="f"></div><div class="cue">${kern(b, o.hou)}</div></div><div class="kant"><div class="info"><h2>${b.naam}</h2><ol class="st">${b.stap.map((x, i) => `<li><b>${i + 1}</b><span>${x}</span></li>`).join('')}</ol><p class="fout"><b>Vaak fout:</b> ${b.fout}</p><p class="s">Je voelt dit in: ${o.feel}.${o.tip ? ' ' + o.tip : ''}</p></div><div class="rij">${['Makkelijker', 'Basis', 'Moeilijker'].map((x, i) => `<button data-n="${i}" class="${i === n ? 'aan' : ''}" style="font-size:var(--f4);padding:.2em">${x}</button>`).join('')}</div><button id="uitleg">Uitleg horen</button></div></div>`);
+  const v = w && b.wfr ? Object.assign({}, b, { fr: b.wfr }) : b; fig($('#f'), v, { loop: 1, w });
   klik({ '#t': () => { stil(); lijst(); }, '[data-n]': e => { stil(); bekijk(k, +e.dataset.n); }, '#uitleg': () => { geluidAan(); zeg(b.naam + '. ' + b.stap.join(' ') + ' Vaak fout: ' + b.fout); } });
 }
 /* ---------- instellingen ---------- */
