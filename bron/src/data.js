@@ -258,10 +258,11 @@ heupbuiger: { naam: 'Voorkant van je heup', kant: BEEN, kantTxt: 'achteraan', v1
     f({ h: [282, 90], lN: T(206, 12, 1), fN: 180, lF: T(352, 8, 1), aN: T(340, 100, -1), aF: T(340, 100, -1) }, 1.8, .8, 'Kniel met één been', 0), f({ h: [304, 84], t: 93, lN: T(206, 12, 1), fN: 180, lF: T(352, 8, 1), aN: T(362, 96, -1), aF: T(362, 96, -1) }, 2.2, 6, 'Hou vast en adem', 1)],
   stap: ['Kniel op één knie, je andere voet staat vooraan.', 'Schuif je heupen naar voor, je lijf blijft recht.'], fout: 'Trek je rug niet hol.' } },
 };
+/* eerst alles rechtstaand, dan alles op de mat: zo min mogelijk opstaan en gaan liggen */
 const SESSIES = {
-  A: { oef: ['squat', 'roeien', 'birddog', 'eenbeen', 'openboek'], stretch: [['hamstring', 0], ['hamstring', 1], ['knieborst'], ['kind']] },
-  B: { oef: ['brug', 'bandroei', 'deadbug', 'tandem', 'roller'], stretch: [['kuit', 0], ['kuit', 1], ['heupbuiger', 0], ['heupbuiger', 1]] },
-  C: { oef: ['hinge', 'druk', 'zijplank', 'zijbeen', 'katkoe'], stretch: [['heupbuiger', 0], ['heupbuiger', 1], ['knieborst'], ['kind']] },
+  A: { oef: ['squat', 'roeien', 'eenbeen', 'birddog', 'openboek'], stretch: [['hamstring', 0], ['hamstring', 1], ['knieborst'], ['kind']] },
+  B: { oef: ['tandem', 'brug', 'bandroei', 'deadbug', 'roller'], stretch: [['heupbuiger', 0], ['heupbuiger', 1], ['kuit', 0], ['kuit', 1]] },
+  C: { oef: ['hinge', 'druk', 'zijbeen', 'zijplank', 'katkoe'], stretch: [['heupbuiger', 0], ['heupbuiger', 1], ['knieborst'], ['kind']] },
 };
 /* Vervanging bij pijn: beweging die die streek ontziet, zonder extra materiaal */
 const VERVANG = { rug: ['schouders', 'hielen', 'marcheren'], been: ['armen', 'schouders'], arm: ['hielen', 'minisquat', 'marcheren'], anders: ['marcheren', 'schouders', 'armen'] };

@@ -146,8 +146,8 @@ function stap(eerst) { S.scherm = null; if (S.i >= S.steps.length) return einde(
 const kopje = () => { const n = deel(S.steps[S.i]); return `<div class="top"><div class="delen">${Object.keys(DEEL).map((k, q) => `<div class="${k === n ? 'nu' : ''}"><b>${q + 1}. ${DEEL[k][0]}</b><div class="stip">${S.steps.map((s, i) => deel(s) === k ? `<i class="${i < S.i ? 'k' : i === S.i ? 'n' : ''}"></i>` : '').join('')}</div></div>`).join('')}</div><button id="x">Stop</button></div>`; };
 function deelScherm() {
   const k = deel(S.steps[S.i]), d = DEEL[k], n = Object.keys(DEEL).indexOf(k) + 1; S.fase = 'deel'; S.t = 0; S.duur = 10; S.wacht = n === 1; S.pauze = false; S.r = null;
-  toon(`<div class="pag">${kopje()}<div class="midden" style="flex:1;height:auto;width:100%;text-align:center"><p class="s">Deel ${n} van 3</p><h1 class="reus">${d[1]}</h1><p>${d[2]}</p><button class="pri groot" id="go">${d[3]}</button><p class="s">${n === 1 ? '&nbsp;' : 'Gaat vanzelf verder.'}</p></div></div>`);
-  S.scherm = 'deel'; zeg(`${d[1]}. ${d[2]}`); klik({ '#go': () => voor(false), '#x': stopVraag });
+  toon(`<div class="pag">${kopje()}<div class="midden" style="flex:1;height:auto;width:100%;text-align:center"><p class="s">Deel ${n} van 3</p><h1 class="reus">${d[1]}</h1><p>${d[2]}</p><button class="pri groot" id="go">${d[3]}</button><button id="pz">Pauze</button><p class="s">${n === 1 ? '&nbsp;' : 'Gaat vanzelf verder.'}</p></div></div>`);
+  S.scherm = 'deel'; zeg(`${d[1]}. ${d[2]}`); klik({ '#go': () => voor(false), '#pz': pauze, '#x': stopVraag });
 }
 /* vaste, rustige instructie: eerst de beweging, dan de weg terug */
 const kern = (v, hou) => v.kort || (hou ? v.fr[1].cue : [...new Set([v.fr[1].cue, v.fr[0].cue])].join(', dan ').replace(/, dan (.)/g, (m, c) => ', dan ' + c.toLowerCase()));
