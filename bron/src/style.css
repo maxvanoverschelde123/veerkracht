@@ -60,3 +60,12 @@ ol.st b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--pr
 @media(orientation:portrait){.home{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}.ses{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.kant .info{overflow:visible}.tijd{font-size:clamp(100px,19vmin,190px)}.werk .kl{display:grid;grid-template-columns:1fr 1fr;align-items:center}}
 @media(max-width:700px){.vraag{grid-template-columns:1fr 1fr}.vraag span{grid-column:1/-1}.kop h1{font-size:32px}.nav button{padding:.2em;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
+/* gsm, rechtop */
+@media(max-width:600px) and (orientation:portrait){
+.delen{gap:8px;grid-template-columns:1fr 1.15fr 1fr;min-width:0}.delen>div{min-width:0}.delen b{font-size:12px;letter-spacing:-.02em}.stip{gap:2px}.stip i{height:8px}.top{gap:8px}.top button{min-height:44px;padding:.1em .7em;font-size:16px}
+.ses{gap:10px}.kant{gap:8px}.kant .info{gap:6px}.voet{display:none}.pod{min-height:150px}
+.ses:not(.werk) .kant button{min-height:46px;padding:.15em .5em}.ses:not(.werk) .twee{gap:8px}
+.klok{padding:0 .8em}.klok b{font-size:30px}.ses:not(.werk) h2{font-size:23px}.ses:not(.werk) .s{font-size:15px}
+ol.st{gap:4px}ol.st li{font-size:16px;padding:4px 8px}ol.st b{width:1.5em;height:1.5em}
+.merk{padding:8px 8px 0;gap:6px}.merk span{font-size:15px}.cue{font-size:25px}.werk .tijd{font-size:84px}.werk .groot{min-height:70px}
+.nav{gap:8px}.nav button{font-size:15px}.reus{font-size:40px}}

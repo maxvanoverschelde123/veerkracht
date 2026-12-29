@@ -1,4 +1,4 @@
-const V='396dd1ef',C='veerkracht-'+V,F=['manifest.webmanifest','logo-180.png','logo-192.png','logo-512.png'];
+const V='041403f3',C='veerkracht-'+V,F=['manifest.webmanifest','logo-180.png','logo-192.png','logo-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const r=await fetch('./?v='+V,{cache:'reload'}),t=await r.text();if(!r.ok||!t.includes('bouw-'+V))throw new Error('nog niet volledig online');const c=await caches.open(C);await c.addAll(F.map(u=>new Request(u,{cache:'reload'})));await c.put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('veerkracht-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
